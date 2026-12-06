@@ -1,0 +1,36 @@
+"use client";
+import type { ReactNode } from "react";
+import Dock from "./reactbits/Dock";
+import { sections } from "./nav-data";
+import { useActiveSection } from "./useActiveSection";
+
+const I = ({ children }: { children: ReactNode }) => (
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{children}</svg>
+);
+const icons: Record<string, ReactNode> = {
+  top: <I><path d="M4 11l8-7 8 7" /><path d="M6 10v9h12v-9" /></I>,
+  experience: <I><rect x="3" y="7" width="18" height="12" rx="2" /><path d="M9 7V5h6v2" /></I>,
+  projects: <I><rect x="3" y="4" width="8" height="7" rx="1.5" /><rect x="13" y="4" width="8" height="7" rx="1.5" /><rect x="3" y="13" width="8" height="7" rx="1.5" /><rect x="13" y="13" width="8" height="7" rx="1.5" /></I>,
+  skills: <I><path d="M8 8l-4 4 4 4" /><path d="M16 8l4 4-4 4" /><path d="M13.5 5l-3 14" /></I>,
+  contact: <I><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></I>,
+};
+
+/** Phone navigation: the React Bits Dock pinned to the bottom edge. */
+export function MobileDock() {
+  const active = useActiveSection();
+  const items = sections.map((s) => ({
+    icon: icons[s.id],
+    label: s.label,
+    active: active === s.id,
+    onClick: () => {
+      const el = document.getElementById(s.id);
+      if (s.id === "top") scrollTo({ top: 0, behavior: "smooth" });
+      else el?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    },
+  }));
+  return (
+    <nav aria-label="Primary" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-24 md:hidden [&>*]:pointer-events-auto">
+      <Dock items={items} position="bottom" theme="dark" baseItemSize={46} magnification={58} panelHeight={62} showLabels={false} accentColor="#ffe14a" />
+    </nav>
+  );
+}

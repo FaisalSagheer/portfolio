@@ -1,0 +1,29 @@
+"use client";
+import { useId, useState } from "react";
+import { faqs } from "@/lib/data";
+
+export function Faq() {
+  const [open, setOpen] = useState<number | null>(0);
+  const id = useId();
+  return (
+    <div className="space-y-3">
+      {faqs.map((f, i) => {
+        const isOpen = open === i;
+        return (
+          <div key={f.q} className={`rounded-2xl border transition-colors ${isOpen ? "border-line bg-card" : "border-line bg-card/50"}`}>
+            <h3>
+              <button type="button" aria-expanded={isOpen} aria-controls={`${id}-${i}`} onClick={() => setOpen(isOpen ? null : i)}
+                className="flex w-full items-center justify-between gap-4 p-5 text-left font-medium">
+                {f.q}
+                <span className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold ${isOpen ? "bg-accent text-black" : "bg-card2"}`}>{isOpen ? "Hide" : "Show"}</span>
+              </button>
+            </h3>
+            <div id={`${id}-${i}`} role="region" data-open={isOpen} className="panel">
+              <div><p className="max-w-2xl px-5 pb-5 text-sm leading-relaxed text-mute">{f.a}</p></div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
