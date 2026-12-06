@@ -6,7 +6,12 @@ import { projects } from "@/lib/data";
 const tabs = ["All", "Company", "SaaS", "Internal", "Freelance"] as const;
 const tagOf: Record<string, string> = { "Company site": "Company", SaaS: "SaaS", "Internal app": "Internal", Freelance: "Freelance" };
 
-/** Centered card carousel: the active project sits in the middle, neighbours are dimmed. */
+/* Per distance from the center: horizontal shift (% of card width), scale, opacity. */
+const SHIFT = [0, 100, 190];
+const SCALE = [1, 0.88, 0.76];
+const FADE = [1, 0.55, 0.25];
+
+/** Centered card carousel: the active project is a white card in the middle, two dimmed cards on each side. */
 export function Coverflow() {
   const [tab, setTab] = useState<(typeof tabs)[number]>("All");
   const [i, setI] = useState(0);
@@ -21,32 +26,51 @@ export function Coverflow() {
       <div role="tablist" aria-label="Filter projects" className="mb-12 flex flex-wrap justify-center gap-2">
         {tabs.map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-            className={`rounded-full px-5 py-2.5 text-sm transition ${tab === t ? "bg-accent font-semibold text-black" : "bg-card2 text-mute hover:text-white"}`}>{t}</button>
+            className={`rounded-full px-6 py-3 text-sm transition ${tab === t ? "bg-accent font-semibold text-black" : "bg-card2 text-mute hover:text-white"}`}>{t}</button>
         ))}
       </div>
 
-      <div className="relative mx-auto flex h-[470px] max-w-4xl items-center justify-center" aria-roledescription="carousel" aria-label="Projects">
+      <div className="relative mx-auto flex h-[480px] items-center justify-center" aria-roledescription="carousel" aria-label="Projects">
         {list.map((p, k) => {
           const off = ((k - i + n + Math.floor(n / 2)) % n) - Math.floor(n / 2);
-          const shown = Math.abs(off) <= 1;
+          const d = Math.min(Math.abs(off), 2);
+          const shown = Math.abs(off) <= 2;
+          const center = off === 0;
+          const chips = p.stack.slice(0, 3);
           return (
             <article
               key={p.name}
-              aria-hidden={off !== 0}
-              className="absolute w-[250px] overflow-hidden rounded-[28px] bg-card2 transition-all duration-500 ease-out sm:w-[290px]"
+              aria-hidden={!center}
+              onClick={center ? undefined : () => go(off)}
+              className={`absolute w-[290px] rounded-[28px] p-3 text-left transition-all duration-500 ease-out sm:w-[320px] ${center ? "bg-white text-black shadow-2xl shadow-black/50" : "cursor-pointer bg-card2 text-white"}`}
               style={{
-                transform: `translateX(${off * 62}%) scale(${off === 0 ? 1 : 0.82})`,
-                opacity: shown ? (off === 0 ? 1 : 0.45) : 0,
-                zIndex: 10 - Math.abs(off),
-                pointerEvents: off === 0 ? "auto" : "none",
-                boxShadow: off === 0 ? "0 0 0 6px #f5f5f5" : "none",
+                transform: `translateX(${Math.sign(off) * SHIFT[d]}%) scale(${SCALE[d]})`,
+                opacity: shown ? FADE[d] : 0,
+                zIndex: 10 - d,
+                pointerEvents: shown ? "auto" : "none",
               }}
             >
-              <img src={`/projects/${p.idx + 1}.png`} alt={`${p.name} cover`} loading="lazy" className="aspect-[4/5] w-full object-cover" />
-              <div className="p-5">
-                <h3 className="text-lg font-bold">{p.name}</h3>
-                <p className="mt-1 line-clamp-2 text-sm text-mute">{p.points[0]}</p>
-                {p.href && <a href={p.href} target="_blank" rel="noreferrer" className="mt-3 inline-block rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-black">Visit site ↗</a>}
+              <img src={`/projects/${p.idx + 1}.png`} alt={`${p.name} cover`} loading="lazy" className="aspect-[16/11] w-full rounded-[20px] object-cover object-top" />
+              <div className="px-2 pb-1 pt-4">
+                <h3 className="line-clamp-2 text-lg font-bold leading-snug">{p.name}</h3>
+                <p className={`mt-1 line-clamp-2 text-sm ${center ? "text-black/60" : "text-mute"}`}>{p.points[0]}</p>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {chips.map((c, ci) => (
+                    <li key={c} className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${center ? (ci === 0 ? "bg-accent text-black" : "bg-black/5 text-black/70") : "bg-white/10 text-white/70"}`}>{c}</li>
+                  ))}
+                </ul>
+                <div className="mt-4 grid grid-cols-2 gap-2">
+                  {center && p.href ? (
+                    <a href={p.href} target="_blank" rel="noreferrer" className="rounded-full bg-accent py-2.5 text-center text-xs font-semibold text-black transition hover:brightness-110">Visit site ↗</a>
+                  ) : (
+                    <span className={`rounded-full py-2.5 text-center text-xs font-semibold ${p.href ? "bg-accent text-black" : center ? "bg-black/5 text-black/50" : "bg-white/10 text-white/50"}`}>{p.href ? "Visit site ↗" : "Private build"}</span>
+                  )}
+                  {center ? (
+                    <button type="button" onClick={() => go(1)} className="rounded-full bg-[#121212] py-2.5 text-xs font-semibold text-white transition hover:bg-black">Next project →</button>
+                  ) : (
+                    <span className="rounded-full bg-[#121212] py-2.5 text-center text-xs font-semibold text-white">Next project →</span>
+                  )}
+                </div>
               </div>
             </article>
           );
