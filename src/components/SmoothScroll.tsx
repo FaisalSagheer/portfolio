@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { setLenis } from "@/lib/lenis";
 
 /**
  * The page's single smooth-scroll engine (Lenis), driven by the GSAP ticker so ScrollTrigger stays in sync.
@@ -30,6 +31,7 @@ export function SmoothScroll() {
     document.fonts?.ready.then(refresh);
     addEventListener("load", refresh);
     const lenis = new Lenis({ respectReducedMotion: false, duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    setLenis(lenis);
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (t: number) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
@@ -40,6 +42,7 @@ export function SmoothScroll() {
       document.removeEventListener("click", click);
       gsap.ticker.remove(tick);
       removeEventListener("load", refresh);
+      setLenis(null);
       lenis.destroy();
     };
   }, []);

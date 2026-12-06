@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { MotionConfig } from "framer-motion";
 import { gsap } from "gsap";
-import { profile, services } from "@/lib/data";
+import { profile } from "@/lib/data";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { TopBar } from "@/components/TopBar";
 import { MobileDock } from "@/components/MobileDock";
@@ -14,6 +14,7 @@ import { Coverflow } from "@/components/Coverflow";
 import { Journey } from "@/components/Journey";
 import { Faq } from "@/components/Faq";
 import { ContactForm } from "@/components/ContactForm";
+import { ServicesGrid } from "@/components/ServicesGrid";
 import BlurText from "@/components/reactbits/BlurText";
 import CountUp from "@/components/reactbits/CountUp";
 import Magnet from "@/components/reactbits/Magnet";
@@ -115,31 +116,7 @@ export default function Home() {
               <p className="mt-6 max-w-sm text-mute">From the interface to the data behind it, built so your team can edit and maintain it.</p>
               <a href="#contact" className="mt-8 inline-block rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-black transition hover:brightness-110">Let&apos;s talk</a>
             </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              {services.map((s, i) => {
-                const hi = i === 2;
-                return (
-                  <Reveal key={s.t} delay={(i % 2) * 0.07}>
-                    <article className={`relative flex h-full flex-col overflow-hidden rounded-2xl p-6 ${i < 2 ? "min-h-[250px]" : "min-h-[290px]"} ${hi ? "bg-accent text-black" : "bg-card2"}`}>
-                      {hi && (
-                        <span aria-hidden className="pointer-events-none absolute inset-0">
-                          <span className="absolute -right-24 -top-36 size-64 rounded-full border border-black/80" />
-                          <span className="absolute -right-10 -top-12 size-52 rounded-full border border-black/80" />
-                        </span>
-                      )}
-                      <span aria-hidden className={`relative block w-[72px] ${hi ? "h-[3px] bg-black" : "h-px bg-white/70"}`} />
-                      <h3 className={`relative mt-5 text-2xl leading-tight ${hi ? "font-bold" : "font-medium"}`}>{s.t}</h3>
-                      <p className={`relative mt-5 max-w-[30ch] text-sm leading-relaxed ${hi ? "text-black/75" : "text-mute"}`}>{s.d}</p>
-                      {hi ? (
-                        <span aria-hidden className="relative mt-auto grid size-16 place-items-center self-end rounded-full bg-[#121212] text-2xl text-white">↗</span>
-                      ) : (
-                        <svg aria-hidden viewBox="0 0 32 32" className="relative mt-auto size-8 self-end" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 16h23M19 8l8 8-8 8" /></svg>
-                      )}
-                    </article>
-                  </Reveal>
-                );
-              })}
-            </div>
+            <ServicesGrid />
           </section>
 
           {/* faq */}

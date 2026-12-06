@@ -8,7 +8,7 @@
   --color-accent: #ffe14a;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-html { background: var(--color-bg); overflow-x: clip; }
+html { background: var(--color-bg); overflow-x: clip; scrollbar-gutter: stable; }
 body { color: #f5f5f5; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 ::selection { background: var(--color-accent); color: #000; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 8px; }
@@ -18,6 +18,9 @@ body { color: #f5f5f5; font-family: var(--font-sans); -webkit-font-smoothing: an
 .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.22,1,.36,1); }
 .panel[data-open="true"] { grid-template-rows: 1fr; }
 .panel > div { overflow: hidden; }
+/* Content fades/slides in as the panel opens (slight delay so it follows the height). */
+.panel > div > * { opacity: 0; transform: translateY(-8px); transition: opacity .3s ease, transform .45s cubic-bezier(.22,1,.36,1); }
+.panel[data-open="true"] > div > * { opacity: 1; transform: none; transition-delay: .08s; }
 .star { clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
 
 /* SpinningStar: continuous rotation + smooth fill blend */
@@ -32,4 +35,14 @@ body { color: #f5f5f5; font-family: var(--font-sans); -webkit-font-smoothing: an
 .star-outline { transform-origin: center; animation: star-spin 8s linear infinite; will-change: transform; }
 .star-inner { transform-origin: center; animation: star-spin-rev 8s linear infinite; will-change: transform; }
 .star-inner path { animation: star-fill 8s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .panel { transition: none; } }
+
+/* Modal dialogs (Services, Work): scale + fade in, backdrop fades in */
+@keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes modal-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.modal-dialog[open] { animation: modal-in 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+.modal-dialog[open]::backdrop { animation: modal-backdrop-in 0.28s ease-out; }
+/* Thin accent scrollbar inside modals (replaces the default grey one) */
+.modal-scroll { scrollbar-width: thin; scrollbar-color: rgba(255, 225, 74, 0.45) transparent; }
+.modal-scroll::-webkit-scrollbar { width: 6px; }
+.modal-scroll::-webkit-scrollbar-track { background: transparent; }
+.modal-scroll::-webkit-scrollbar-thumb { background: rgba(255, 225, 74, 0.45); border-radius: 999px; }

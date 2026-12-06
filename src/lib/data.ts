@@ -6,7 +6,7 @@ export const profile = {
   linkedin: "https://linkedin.com/in/faisal-sagheer",
   github: "https://github.com/FaisalSagheer",
   summary:
-    "I build production interfaces in Next.js, React and TypeScript, from client websites to a full SaaS platform. At Virtuosoft I built a drag-and-drop page builder that lets non-developers edit every page of a live company site.",
+    "I have developed production interfaces in Next.js, React and TypeScript. At Virtuosoft I built the company site, a drag-and-drop page builder that lets non-developers edit every page, and the Prisma and MySQL backend behind it, using Claude Code for development and debugging. Before that I built author websites for ghostwriting clients at interac8, and I've also built Tenure, a property management SaaS with Stripe Connect payments.",
 };
 
 export const stats = [
@@ -19,18 +19,19 @@ export const experience = [
   {
     role: "Front End Developer",
     org: "Virtuosoft",
-    when: "Jan 2026 – Present",
+    when: "Jan 2026 to Present",
     points: [
       "Developed and deployed the company website in Next.js, TypeScript, shadcn and Tailwind CSS, with light and dark themes and animations in GSAP, Framer Motion and Three.js.",
       "Built a drag-and-drop page builder (Puck) so non-developers can edit every page, with drafts, publishing and version history.",
       "Developed the backend in Prisma, MySQL and Auth.js, with permission checks, R2 uploads and HTML sanitising.",
       "Directed an intern on bug-finding tasks.",
+      "Used Claude Code to assist with development and debugging.",
     ],
   },
   {
     role: "Front End Developer",
     org: "interac8",
-    when: "May 2025 – Nov 2025",
+    when: "May 2025 to Nov 2025",
     points: [
       "Developed responsive author websites for ghostwriting clients in Next.js, shadcn and Tailwind CSS, on mobile and desktop.",
       "Worked directly with clients to build and update their sites.",
@@ -40,7 +41,7 @@ export const experience = [
   {
     role: "Front End Developer Intern",
     org: "Dawn News",
-    when: "Sep 2024 – Oct 2024",
+    when: "Sep 2024 to Oct 2024",
     points: [
       "Built a student job-posting site on Firebase with a real-time database, role-based access and login.",
       "Developed the interface of a live app in Tailwind CSS and maintained it in production, including performance work.",
@@ -49,6 +50,7 @@ export const experience = [
 ];
 
 export type Project = {
+  id: string;
   name: string;
   tag: string;
   href?: string;
@@ -58,6 +60,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "virtuosoft",
     name: "Virtuosoft Company Website + Page Builder CMS",
     tag: "Company site",
     href: "https://virtuosoft.co",
@@ -70,6 +73,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "tenure",
     name: "Tenure: Multi-Tenant Property Management SaaS",
     tag: "SaaS",
     href: "https://propertymanagement-omega.vercel.app",
@@ -81,6 +85,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "business",
     name: "Business Management: HR & Project Management",
     tag: "Internal app",
     href: "https://businessmanagement-theta.vercel.app",
@@ -92,6 +97,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "seo",
     name: "SEO Engine",
     tag: "Freelance",
     stack: ["Next.js", "MySQL", "shadcn/ui", "Search Console API", "Analytics API", "Merchant Center API", "Gemini"],
@@ -101,6 +107,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "nursery",
     name: "Little Garden Gate Nursery",
     tag: "Freelance",
     href: "https://littlegardengatenursery.com",
@@ -126,7 +133,7 @@ export const education = [
 ];
 
 export const years = [
-  { year: "2026", what: "Front End Developer", where: "Virtuosoft", note: "Company site, drag-and-drop page builder, Prisma + MySQL backend", tags: ["Next.js", "Puck", "Auth.js"], now: true },
+  { year: "2026", what: "Front End Developer", where: "Virtuosoft", note: "Company site, drag-and-drop page builder, Prisma + MySQL backend; developed and debugged with Claude Code", tags: ["Next.js", "Puck", "Auth.js", "Claude Code"], now: true },
   { year: "2025", what: "Front End Developer", where: "interac8", note: "Responsive author websites for ghostwriting clients", tags: ["Next.js", "shadcn", "Framer Motion"] },
   { year: "2024", what: "Front End Developer Intern", where: "Dawn News", note: "Student job-posting site on Firebase; production UI maintenance", tags: ["Firebase", "Tailwind"] },
 ];
@@ -140,9 +147,10 @@ export const faqs = [
   { q: "How do we get started?", a: "Send a short note with what you want to build and your timeline. I'll reply with questions and a first plan." },
 ];
 
+/** `projects` lists the ids of projects where this service was used (shown in the Services dialog). */
 export const services = [
-  { n: "01", t: "Product front ends", d: "Dashboards, SaaS interfaces and admin tools in Next.js and TypeScript." },
-  { n: "02", t: "Page builders & CMS", d: "Editable sites where the team publishes without developers." },
-  { n: "03", t: "Marketing sites", d: "Fast, responsive sites with considered motion." },
-  { n: "04", t: "Back-end & auth", d: "Prisma, Auth.js, roles, uploads and payments." },
+  { n: "01", t: "Product front ends", d: "Dashboards, SaaS interfaces and admin tools in Next.js and TypeScript.", projects: ["tenure", "business", "seo"] },
+  { n: "02", t: "Page builders & CMS", d: "Editable sites where the team publishes without developers.", projects: ["virtuosoft"] },
+  { n: "03", t: "Marketing sites", d: "Fast, responsive sites with considered motion.", projects: ["virtuosoft", "nursery"] },
+  { n: "04", t: "Back-end & auth", d: "Prisma, Auth.js, roles, uploads and payments.", projects: ["virtuosoft", "tenure", "business", "seo"] },
 ];
