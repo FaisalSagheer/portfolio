@@ -6,8 +6,7 @@ export function TopBar() {
   const active = useActiveSection();
   return (
     <header className="fixed inset-x-0 top-0 z-40 hidden md:block">
-      <nav aria-label="Primary" className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-        <a href="#top" className="text-sm font-extrabold uppercase tracking-[0.2em]">faisal<span className="text-accent">.</span>dev</a>
+      <nav aria-label="Primary" className="mx-auto flex max-w-7xl items-center justify-center px-6 py-5">
         <ul className="flex items-center gap-2 text-[13px]">
           {sections.map((s) => (
             <li key={s.id}>

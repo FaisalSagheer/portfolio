@@ -52,22 +52,31 @@ export default function Home() {
             <div data-star className="contents"><Star className="right-[10%] top-[24%] size-16" /></div>
 
             <p data-intro className="relative z-10 mb-5 text-sm text-accent/70">Hi, I&apos;m {profile.name}</p>
-            <h1 className="display relative z-10 max-w-5xl text-[2.6rem] !leading-[1.04] sm:text-7xl lg:text-[6.2rem]">
+            <h1 className="display relative z-10 max-w-5xl text-[2.6rem] !leading-[1.04] sm:text-[min(7.6vw,6.2rem)]">
               <BlurText text="Build with" delay={80} animateBy="words" direction="top" trigger="load" className="justify-center" />
               <BlurText text="purpose, with" delay={80} animateBy="words" direction="top" trigger="load" className="justify-center" />
               <BlurText text="care" delay={80} animateBy="words" direction="top" trigger="load" className="justify-center" />
             </h1>
 
-            <div data-intro className="relative z-10 mt-6 flex flex-col items-center gap-2 md:absolute md:bottom-[34%] md:left-[17%] md:mt-0 md:items-start">
+            <div data-intro className="relative z-10 mt-6 flex flex-col items-center gap-2 md:absolute md:bottom-[34%] md:right-[calc(50%+min(11.9vw,9.7rem)+0.5rem)] md:mt-0 md:items-start">
               <span className="relative rounded-full rounded-bl-none bg-accent px-6 py-3 text-xl font-medium text-black">{profile.title}</span>
               <span className="text-xs text-mute md:ml-4">{profile.name}</span>
             </div>
 
-            <form data-intro onSubmit={(e) => { e.preventDefault(); const em = new FormData(e.currentTarget).get("email"); location.href = `mailto:${profile.email}?subject=${encodeURIComponent("Project enquiry")}&body=${encodeURIComponent("Reply to: " + em)}`; }} className="relative z-10 mt-14 flex w-full max-w-md items-center rounded-full bg-white p-1.5 pl-6 ring-4 ring-white/20 focus-within:ring-accent">
-              <label className="sr-only" htmlFor="hero-email">Your email address</label>
-              <input id="hero-email" name="email" type="email" required placeholder="Enter email address" className="min-w-0 flex-1 bg-transparent text-sm text-black outline-none placeholder:text-neutral-500" />
-              <Magnet padding={40} magnetStrength={5}><button type="submit" className="rounded-full bg-[#121212] px-7 py-3 text-sm font-semibold text-white transition hover:bg-black">Submit</button></Magnet>
-            </form>
+            <div data-intro className="relative z-10 mt-14 flex flex-wrap items-center justify-center gap-3">
+              <Magnet padding={40} magnetStrength={5}>
+                <a href="#contact" className="group inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 text-sm font-semibold text-black transition hover:brightness-110">
+                  Hire me
+                  <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                </a>
+              </Magnet>
+              <Magnet padding={40} magnetStrength={5}>
+                <a href="/cv.pdf" download="Faisal-Sagheer-Qureshi-CV.pdf" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-8 py-4 text-sm font-semibold text-white transition hover:border-accent hover:text-accent">
+                  Download CV
+                  <span aria-hidden>↓</span>
+                </a>
+              </Magnet>
+            </div>
           </section>
 
           {/* intro */}
@@ -88,13 +97,13 @@ export default function Home() {
 
           {/* journey */}
           <section id="journey" className="scroll-mt-24 py-20">
-            <SplitHeading as="h2" className="display mb-12 ml-auto max-w-2xl text-right text-4xl sm:text-5xl lg:text-6xl">A year-by-year snapshot of my growth</SplitHeading>
+            <SplitHeading as="h2" className="display mb-12 ml-auto max-w-2xl text-right text-4xl sm:text-5xl lg:text-6xl">Where I&apos;ve worked, year by year</SplitHeading>
             <Journey />
           </section>
 
           {/* work */}
           <section id="work" className="scroll-mt-24 py-20 text-center">
-            <SplitHeading as="h2" className="display mx-auto mb-5 max-w-3xl text-4xl sm:text-5xl lg:text-6xl">Explore my selected work</SplitHeading>
+            <SplitHeading as="h2" className="display mx-auto mb-5 max-w-3xl text-4xl sm:text-5xl lg:text-6xl">Selected work</SplitHeading>
             <p className="mx-auto mb-10 max-w-lg text-mute">Products I&apos;ve built for companies and clients. Use the tabs or the arrow keys.</p>
             <Coverflow />
           </section>
@@ -102,8 +111,8 @@ export default function Home() {
           {/* services */}
           <section id="services" className="scroll-mt-24 grid gap-12 py-20 md:grid-cols-[1fr_1.2fr]">
             <div>
-              <SplitHeading as="h2" className="display text-4xl sm:text-5xl lg:text-6xl">Here&apos;s what I can do to bring your vision to life</SplitHeading>
-              <p className="mt-6 max-w-sm text-mute">From the interface to the data behind it, built to be edited and maintained by your team.</p>
+              <SplitHeading as="h2" className="display text-4xl sm:text-5xl lg:text-6xl">What I can build for you</SplitHeading>
+              <p className="mt-6 max-w-sm text-mute">From the interface to the data behind it, built so your team can edit and maintain it.</p>
               <a href="#contact" className="mt-8 inline-block rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-black transition hover:brightness-110">Let&apos;s talk</a>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -125,13 +134,13 @@ export default function Home() {
           {/* faq */}
           <section className="py-20">
             <div className="grid gap-12 md:grid-cols-[0.9fr_1.4fr]">
-              <SplitHeading as="h2" className="display text-4xl sm:text-5xl lg:text-6xl">Got questions? Here are answers.</SplitHeading>
+              <SplitHeading as="h2" className="display text-4xl sm:text-5xl lg:text-6xl">Common questions</SplitHeading>
               <Faq />
             </div>
           </section>
 
           {/* stats + contact */}
-          <section id="contact" className="scroll-mt-24 py-20">
+          <section id="contact" className="scroll-mt-24 pb-32 pt-20 md:pb-20">
             <dl className="mb-20 grid gap-10 text-center sm:grid-cols-3">
               {bigStats.map((s) => (
                 <div key={s.label}>
@@ -142,20 +151,19 @@ export default function Home() {
             </dl>
             <div className="grid items-start gap-12 md:grid-cols-2">
               <div>
-                <SplitHeading as="h2" className="display text-4xl sm:text-6xl">Your idea, my code — let&apos;s connect.</SplitHeading>
+                <SplitHeading as="h2" className="display text-4xl sm:text-6xl">Your idea, my code. Let&apos;s connect.</SplitHeading>
                 <p className="mt-6 max-w-md text-mute">Open to front-end and full-stack roles and freelance projects.</p>
-                <p className="mt-6 text-sm"><a className="text-accent hover:underline" href={`mailto:${profile.email}`}>{profile.email}</a></p>
+                <ul className="mt-6 space-y-2 text-sm">
+                  <li><span className="text-mute">Gmail: </span><a className="text-accent hover:underline" href={`mailto:${profile.email}`}>{profile.email}</a></li>
+                  <li><span className="text-mute">GitHub: </span><a className="text-accent hover:underline" href={profile.github} target="_blank" rel="noreferrer">{profile.github.replace(/^https?:\/\//, "")}</a></li>
+                  <li><span className="text-mute">LinkedIn: </span><a className="text-accent hover:underline" href={profile.linkedin} target="_blank" rel="noreferrer">{profile.linkedin.replace(/^https?:\/\//, "")}</a></li>
+                </ul>
               </div>
               <Reveal><ContactForm /></Reveal>
             </div>
           </section>
         </main>
 
-        <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-line px-6 pb-28 pt-8 text-xs text-mute md:pb-8">
-          <span className="font-extrabold uppercase tracking-[0.2em] text-white">faisal<span className="text-accent">.</span>dev</span>
-          <span className="flex gap-5"><a className="hover:text-accent" href={profile.github} target="_blank" rel="noreferrer">GitHub</a><a className="hover:text-accent" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></span>
-          <span>© {new Date().getFullYear()} {profile.name}</span>
-        </footer>
         <SmoothScroll />
       </div>
     </MotionConfig>

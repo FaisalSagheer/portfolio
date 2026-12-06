@@ -8,7 +8,7 @@
   --color-accent: #ffe14a;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-html { background: var(--color-bg); }
+html { background: var(--color-bg); overflow-x: clip; }
 body { color: #f5f5f5; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 ::selection { background: var(--color-accent); color: #000; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 8px; }
@@ -19,4 +19,17 @@ body { color: #f5f5f5; font-family: var(--font-sans); -webkit-font-smoothing: an
 .panel[data-open="true"] { grid-template-rows: 1fr; }
 .panel > div { overflow: hidden; }
 .star { clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+
+/* SpinningStar: continuous rotation + smooth fill blend */
+@keyframes star-spin { to { transform: rotate(360deg); } }
+@keyframes star-spin-rev { to { transform: rotate(-360deg); } }
+@keyframes star-fill {
+  0%, 100% { fill: #ffe14a; }
+  25% { fill: #ffffff; }
+  50% { fill: #ffb800; }
+  75% { fill: #fff3a0; }
+}
+.star-outline { transform-origin: center; animation: star-spin 8s linear infinite; will-change: transform; }
+.star-inner { transform-origin: center; animation: star-spin-rev 8s linear infinite; will-change: transform; }
+.star-inner path { animation: star-fill 8s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .panel { transition: none; } }

@@ -2,17 +2,35 @@
 import { useEffect, useState } from "react";
 import { sections } from "./nav-data";
 
-/** The id of the section crossing the middle of the viewport. */
+/**
+ * The id of the section whose top has passed the middle of the viewport.
+ * "top" (Home) is the fallback above the first real section; it can't be measured
+ * directly because #top wraps the whole page.
+ */
 export function useActiveSection() {
   const [active, setActive] = useState<string>("top");
   useEffect(() => {
-    const els = sections.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    const els = sections
+      .filter((s) => s.id !== "top")
+      .map((s) => document.getElementById(s.id))
+      .filter(Boolean) as HTMLElement[];
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const mid = innerHeight * 0.45;
+      let id = "top";
+      for (const el of els) if (el.getBoundingClientRect().top <= mid) id = el.id;
+      setActive(id);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => {
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
   return active;
 }

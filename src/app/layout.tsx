@@ -6,7 +6,7 @@ const syne = Syne({ subsets: ["latin"], weight: ["600", "700", "800"], variable:
 const dm = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Faisal Sagheer Qureshi — Front End Developer",
+  title: "Faisal Sagheer Qureshi | Front End Developer",
   description: "Front end developer building production interfaces in Next.js, React and TypeScript. Page builders, SaaS platforms and client sites.",
 };
 

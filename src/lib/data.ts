@@ -70,18 +70,18 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "Tenure — Multi-Tenant Property Management SaaS",
+    name: "Tenure: Multi-Tenant Property Management SaaS",
     tag: "SaaS",
     href: "https://propertymanagement-omega.vercel.app",
     stack: ["Next.js", "TypeScript", "MongoDB", "Auth.js", "Stripe Connect", "Cloudflare R2", "Tailwind"],
     points: [
       "Properties, units, leases, rent collection, maintenance and financial reporting, with dashboards for admins, managers and tenants.",
       "Stripe subscriptions for paid property packages, plus Stripe Connect so tenants pay rent to managers, with automated invoicing.",
-      "Documents on R2, SendGrid email notifications and real-time manager–tenant messaging.",
+      "Documents on R2, SendGrid email notifications and real-time messaging between managers and tenants.",
     ],
   },
   {
-    name: "Business Management — HR & Project Management",
+    name: "Business Management: HR & Project Management",
     tag: "Internal app",
     href: "https://businessmanagement-theta.vercel.app",
     stack: ["Next.js", "TypeScript", "Tailwind v4", "Prisma", "MySQL", "Auth.js", "R2", "GSAP", "Three.js"],
@@ -129,7 +129,6 @@ export const years = [
   { year: "2026", what: "Front End Developer", where: "Virtuosoft", note: "Company site, drag-and-drop page builder, Prisma + MySQL backend", tags: ["Next.js", "Puck", "Auth.js"], now: true },
   { year: "2025", what: "Front End Developer", where: "interac8", note: "Responsive author websites for ghostwriting clients", tags: ["Next.js", "shadcn", "Framer Motion"] },
   { year: "2024", what: "Front End Developer Intern", where: "Dawn News", note: "Student job-posting site on Firebase; production UI maintenance", tags: ["Firebase", "Tailwind"] },
-  { year: "2023", what: "Diploma, Software Engineering", where: "Jinnah Polytechnic Institute", note: "Where it started", tags: ["Foundations"] },
 ];
 
 export const workTabs = ["All", "Company", "SaaS", "Internal", "Freelance"] as const;

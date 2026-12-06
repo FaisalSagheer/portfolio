@@ -12,7 +12,7 @@ export function ContactForm() {
     const name = String(f.get("name") || "").trim(), email = String(f.get("email") || "").trim(), msg = String(f.get("message") || "").trim();
     if (!name || !/^\S+@\S+\.\S+$/.test(email) || msg.length < 10) { setErr("Please add your name, a valid email and a message of at least 10 characters."); return; }
     setErr(null);
-    location.href = `mailto:${profile.email}?subject=${encodeURIComponent("Project enquiry from " + name)}&body=${encodeURIComponent(msg + "\n\n— " + name + " (" + email + ")")}`;
+    location.href = `mailto:${profile.email}?subject=${encodeURIComponent("Project enquiry from " + name)}&body=${encodeURIComponent(msg + "\n\n" + name + " (" + email + ")")}`;
     setSent(true);
   }
   const field = "w-full rounded-xl bg-card2 px-4 py-3.5 text-sm outline-none ring-1 ring-transparent transition focus:ring-accent placeholder:text-mute/70";
