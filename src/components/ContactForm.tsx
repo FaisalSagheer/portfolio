@@ -1,6 +1,7 @@
 "use client";
 import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
+import { toast } from "sonner";
 import { useContent } from "./ContentProvider";
 import { submitMessage } from "@/features/messages/actions";
 import { initialActionState } from "@/features/admin/lib/action-state";
@@ -22,23 +23,21 @@ export function ContactForm() {
   const [state, action] = useActionState(submitMessage, initialActionState);
   const err = (k: string) => state.errors?.[k]?.[0];
   const v = state.values;
-  const doneRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
-  // Move focus to the confirmation so screen readers announce it.
-  useEffect(() => { if (state.ok) doneRef.current?.focus(); }, [state.ok]);
-
-  if (state.ok) {
-    return (
-      <div ref={doneRef} tabIndex={-1} role="status" className="flex flex-col gap-3 rounded-2xl bg-card2 p-6 outline-none">
-        <span aria-hidden className="block h-[3px] w-12 bg-accent" />
-        <p className="text-lg font-semibold">{L.formSentMessage}</p>
-      </div>
-    );
-  }
+  // Each submit returns a new state object, so this fires once per send. Sonner's toasts are announced to screen readers.
+  useEffect(() => {
+    if (state.ok) {
+      toast.success(L.formSentMessage);
+      formRef.current?.reset();
+    } else if (state.message && !state.errors) {
+      toast.error(state.message);
+    }
+  }, [state, L.formSentMessage]);
 
   const field = "w-full rounded-xl bg-card2 px-4 py-3.5 text-sm outline-none ring-1 ring-transparent transition focus:ring-accent placeholder:text-mute/70 aria-invalid:ring-red-400";
   return (
-    <form action={action} noValidate className="flex flex-col gap-3" aria-describedby="form-status">
+    <form ref={formRef} action={action} noValidate className="flex flex-col gap-3" aria-describedby="form-status">
       {/* Honeypot: hidden from people and from the tab order; bots fill it in. */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label htmlFor="website">Website</label>
@@ -62,7 +61,7 @@ export function ContactForm() {
       </div>
 
       <p id="form-status" role="status" aria-live="polite" className="min-h-5 text-sm text-red-400">
-        {!state.ok && state.message && !state.errors ? state.message : state.errors ? L.formErrorMessage : ""}
+        {state.errors ? L.formErrorMessage : ""}
       </p>
       <Submit label={L.formSubmitLabel} />
     </form>

@@ -1,0 +1,326 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - link "Skip to content" [ref=e3] [cursor=pointer]:
+      - /url: "#journey"
+    - banner [ref=e4]:
+      - navigation "Primary" [ref=e5]:
+        - list [ref=e6]:
+          - listitem [ref=e7]:
+            - link "Home" [ref=e8] [cursor=pointer]:
+              - /url: "#top"
+          - listitem [ref=e9]:
+            - link "Journey" [ref=e10] [cursor=pointer]:
+              - /url: "#journey"
+          - listitem [ref=e11]:
+            - link "Work" [ref=e12] [cursor=pointer]:
+              - /url: "#work"
+          - listitem [ref=e13]:
+            - link "Services" [ref=e14] [cursor=pointer]:
+              - /url: "#services"
+          - listitem [ref=e15]:
+            - link "Contact" [ref=e16] [cursor=pointer]:
+              - /url: "#contact"
+    - main [ref=e17]:
+      - generic [ref=e18]:
+        - paragraph [ref=e33]: Hi, I'm Faisal Sagheer Qureshi
+        - heading "Build with purpose, with care" [level=1] [ref=e34]:
+          - paragraph [ref=e35]:
+            - generic [ref=e36]: Build with
+            - generic [aria-hidden] [ref=e38]: Build
+            - generic [aria-hidden] [ref=e40]: with
+          - paragraph [ref=e41]:
+            - generic [ref=e42]: purpose, with
+            - generic [aria-hidden] [ref=e44]: purpose,
+            - generic [aria-hidden] [ref=e46]: with
+          - paragraph [ref=e47]:
+            - generic [ref=e48]: care
+            - generic [aria-hidden] [ref=e50]: care
+        - generic [ref=e51]:
+          - generic [ref=e52]: Front End Developer
+          - generic [ref=e53]: Faisal Sagheer Qureshi
+        - generic [ref=e54]:
+          - link "Hire me" [ref=e57] [cursor=pointer]:
+            - /url: "#contact"
+            - text: Hire me
+            - generic [aria-hidden] [ref=e58]: →
+          - link "Download CV" [ref=e61] [cursor=pointer]:
+            - /url: /cv.pdf
+            - text: Download CV
+            - generic [aria-hidden] [ref=e62]: ↓
+      - generic [ref=e63]:
+        - heading "From idea to execution, I build interfaces that hold up." [level=2] [ref=e64]:
+          - generic [ref=e66]: From
+          - generic [ref=e68]: idea
+          - generic [ref=e70]: to
+          - generic [ref=e72]: execution,
+          - generic [ref=e74]: I
+          - generic [ref=e76]: build
+          - generic [ref=e78]: interfaces
+          - generic [ref=e80]: that
+          - generic [ref=e82]: hold
+          - generic [ref=e84]: up.
+        - generic [ref=e85]:
+          - paragraph [ref=e86]: I have developed production interfaces in Next.js, React and TypeScript. At Virtuosoft I built the company site, a drag-and-drop page builder that lets non-developers edit every page, and the Prisma and MySQL backend behind it, using Claude Code for development and debugging. Before that I built author websites for ghostwriting clients at interac8, and I've also built Tenure, a property management SaaS with Stripe Connect payments.
+          - list [ref=e87]:
+            - listitem [ref=e88]:
+              - paragraph [ref=e89]: Currently
+              - paragraph [ref=e90]: Virtuosoft · Front End Developer
+            - listitem [ref=e91]:
+              - paragraph [ref=e92]: Stack
+              - paragraph [ref=e93]: Next.js · React · TypeScript
+            - listitem [ref=e94]:
+              - paragraph [ref=e95]: Based in
+              - paragraph [ref=e96]: Karachi, Pakistan
+      - generic [ref=e97]:
+        - heading "Where I've worked, year by year" [level=2] [ref=e98]:
+          - generic [ref=e100]: Where
+          - generic [ref=e102]: I've
+          - generic [ref=e104]: worked,
+          - generic [ref=e106]: year
+          - generic [ref=e108]: by
+          - generic [ref=e110]: year
+        - list [ref=e111]:
+          - listitem [ref=e112]:
+            - generic [ref=e113]:
+              - generic [ref=e114]: "01"
+              - generic [ref=e115]:
+                - paragraph [ref=e116]: Front End Developer
+                - paragraph [ref=e117]: Virtuosoft · Now
+              - generic [ref=e118]: "2026"
+              - generic [ref=e119]: Next.js
+              - button "Hide" [expanded] [ref=e120]
+            - region [ref=e121]:
+              - generic [ref=e123]:
+                - paragraph [ref=e124]: Jan 2026 to Present
+                - list [ref=e125]:
+                  - listitem [ref=e126]: Developed and deployed the company website in Next.js, TypeScript, shadcn and Tailwind CSS, with light and dark themes and animations in GSAP, Framer Motion and Three.js.
+                  - listitem [ref=e128]: Built a drag-and-drop page builder (Puck) so non-developers can edit every page, with drafts, publishing and version history.
+                  - listitem [ref=e130]: Developed the backend in Prisma, MySQL and Auth.js, with permission checks, R2 uploads and HTML sanitising.
+                  - listitem [ref=e132]: Directed an intern on bug-finding tasks.
+                  - listitem [ref=e134]: Used Claude Code to assist with development and debugging.
+                - list [ref=e136]:
+                  - listitem [ref=e137]: Next.js
+                  - listitem [ref=e138]: Puck
+                  - listitem [ref=e139]: Auth.js
+                  - listitem [ref=e140]: Claude Code
+          - listitem [ref=e141]:
+            - generic [ref=e142]:
+              - generic [ref=e143]: "02"
+              - generic [ref=e144]:
+                - paragraph [ref=e145]: Front End Developer
+                - paragraph [ref=e146]: interac8
+              - generic [ref=e147]: "2025"
+              - generic [ref=e148]: Next.js
+              - button "More" [ref=e149]
+            - region:
+              - generic [ref=e150]:
+                - paragraph [ref=e151]: May 2025 to Nov 2025
+                - list [ref=e152]:
+                  - listitem [ref=e153]: Developed responsive author websites for ghostwriting clients in Next.js, shadcn and Tailwind CSS, on mobile and desktop.
+                  - listitem [ref=e155]: Worked directly with clients to build and update their sites.
+                  - listitem [ref=e157]: Added animations and transitions with Framer Motion.
+                - list [ref=e159]:
+                  - listitem [ref=e160]: Next.js
+                  - listitem [ref=e161]: shadcn
+                  - listitem [ref=e162]: Framer Motion
+          - listitem [ref=e163]:
+            - generic [ref=e164]:
+              - generic [ref=e165]: "03"
+              - generic [ref=e166]:
+                - paragraph [ref=e167]: Front End Developer Intern
+                - paragraph [ref=e168]: Dawn News
+              - generic [ref=e169]: "2024"
+              - generic [ref=e170]: Firebase
+              - button "More" [ref=e171]
+            - region:
+              - generic [ref=e172]:
+                - paragraph [ref=e173]: Sep 2024 to Oct 2024
+                - list [ref=e174]:
+                  - listitem [ref=e175]: Built a student job-posting site on Firebase with a real-time database, role-based access and login.
+                  - listitem [ref=e177]: Developed the interface of a live app in Tailwind CSS and maintained it in production, including performance work.
+                - list [ref=e179]:
+                  - listitem [ref=e180]: Firebase
+                  - listitem [ref=e181]: Tailwind
+      - generic [ref=e182]:
+        - heading "Selected work" [level=2] [ref=e183]:
+          - generic [ref=e185]: Selected
+          - generic [ref=e187]: work
+        - paragraph [ref=e188]: Products I've built for companies and clients. Use the tabs or the arrow keys.
+        - generic [ref=e189]:
+          - tablist "Filter projects" [ref=e190]:
+            - tab "All" [selected] [ref=e191]
+            - tab "Company" [ref=e192]
+            - tab "SaaS" [ref=e193]
+            - tab "Internal" [ref=e194]
+            - tab "Freelance" [ref=e195]
+          - generic "Projects" [ref=e196]:
+            - article [ref=e197]:
+              - 'button "Virtuosoft Company Website + Page Builder CMS: view details" [ref=e198] [cursor=pointer]'
+              - img "Virtuosoft Company Website + Page Builder CMS cover" [ref=e199]
+              - generic [ref=e200]:
+                - heading "Virtuosoft Company Website + Page Builder CMS" [level=3] [ref=e201]
+                - paragraph [ref=e202]: Per-device spacing, colour and type controls on every drag-and-drop block.
+                - list [ref=e203]:
+                  - listitem [ref=e204]: Next.js 16
+                  - listitem [ref=e205]: TypeScript
+                  - listitem [ref=e206]: Tailwind v4
+                - generic [ref=e207]:
+                  - link "Visit site ↗" [ref=e208] [cursor=pointer]:
+                    - /url: https://virtuosoft.co
+                  - button "View project →" [ref=e209]
+            - article [aria-hidden] [ref=e210] [cursor=pointer]:
+              - generic [ref=e212]:
+                - heading [level=3] [ref=e213]: "Tenure: Multi-Tenant Property Management SaaS"
+                - paragraph [ref=e214]: Properties, units, leases, rent collection, maintenance and financial reporting, with dashboards for admins, managers and tenants.
+                - list [ref=e215]:
+                  - listitem [ref=e216]: Next.js
+                  - listitem [ref=e217]: TypeScript
+                  - listitem [ref=e218]: MongoDB
+                - generic [ref=e219]:
+                  - generic [ref=e220]: Visit site ↗
+                  - generic [ref=e221]: View project →
+            - article [aria-hidden] [ref=e222] [cursor=pointer]:
+              - generic [ref=e224]:
+                - heading [level=3] [ref=e225]: "Business Management: HR & Project Management"
+                - paragraph [ref=e226]: "Built solo to improve the company's existing app: employees, org chart, attendance, leave, recruitment, reviews, training, payroll and assets."
+                - list [ref=e227]:
+                  - listitem [ref=e228]: Next.js
+                  - listitem [ref=e229]: TypeScript
+                  - listitem [ref=e230]: Tailwind v4
+                - generic [ref=e231]:
+                  - generic [ref=e232]: Visit site ↗
+                  - generic [ref=e233]: View project →
+            - article [aria-hidden] [ref=e234] [cursor=pointer]:
+              - generic [ref=e236]:
+                - heading [level=3] [ref=e237]: SEO Engine
+                - paragraph [ref=e238]: One workspace combining Google Search Console, Analytics and Merchant Center, with per-client projects and role-based permissions.
+                - list [ref=e239]:
+                  - listitem [ref=e240]: Next.js
+                  - listitem [ref=e241]: MySQL
+                  - listitem [ref=e242]: shadcn/ui
+                - generic [ref=e243]:
+                  - generic [ref=e244]: Private build
+                  - generic [ref=e245]: View project →
+            - article [aria-hidden] [ref=e246] [cursor=pointer]:
+              - generic [ref=e248]:
+                - heading [level=3] [ref=e249]: Little Garden Gate Nursery
+                - paragraph [ref=e250]: "Designed and built the site end to end: page structure, copy, and a session and fee section with a Book a Tour button."
+                - list [ref=e251]:
+                  - listitem [ref=e252]: Next.js 14
+                  - listitem [ref=e253]: TypeScript
+                  - listitem [ref=e254]: Tailwind
+                - generic [ref=e255]:
+                  - generic [ref=e256]: Visit site ↗
+                  - generic [ref=e257]: View project →
+          - generic [ref=e258]:
+            - button "Previous project" [ref=e259]: ←
+            - paragraph [ref=e260]: Virtuosoft Company Website + Page Builder CMS · 1/5
+            - button "Next project" [ref=e261]: →
+      - generic [ref=e262]:
+        - generic [ref=e263]:
+          - heading "What I can build for you" [level=2] [ref=e264]:
+            - generic [ref=e266]: What
+            - generic [ref=e268]: I
+            - generic [ref=e270]: can
+            - generic [ref=e272]: build
+            - generic [ref=e274]: for
+            - generic [ref=e276]: you
+          - paragraph [ref=e277]: From the interface to the data behind it, built so your team can edit and maintain it.
+          - link "Let's talk" [ref=e278] [cursor=pointer]:
+            - /url: "#contact"
+        - generic [ref=e279]:
+          - article [ref=e281]:
+            - heading "Product front ends" [level=3] [ref=e283]
+            - paragraph [ref=e284]: Dashboards, SaaS interfaces and admin tools in Next.js and TypeScript.
+            - 'button "Product front ends: see projects" [ref=e287] [cursor=pointer]'
+          - article [ref=e289]:
+            - heading "Page builders & CMS" [level=3] [ref=e291]
+            - paragraph [ref=e292]: Editable sites where the team publishes without developers.
+            - 'button "Page builders & CMS: see projects" [ref=e295] [cursor=pointer]'
+          - article [ref=e297]:
+            - heading "Marketing sites" [level=3] [ref=e299]
+            - paragraph [ref=e300]: Fast, responsive sites with considered motion.
+            - 'button "Marketing sites: see projects" [ref=e303] [cursor=pointer]'
+          - article [ref=e305]:
+            - heading "Back-end & auth" [level=3] [ref=e307]
+            - paragraph [ref=e308]: Prisma, Auth.js, roles, uploads and payments.
+            - 'button "Back-end & auth: see projects" [ref=e311] [cursor=pointer]'
+      - generic [ref=e313]:
+        - heading "Common questions" [level=2] [ref=e314]:
+          - generic [ref=e316]: Common
+          - generic [ref=e318]: questions
+        - generic [ref=e319]:
+          - generic [ref=e320]:
+            - heading [level=3] [ref=e321]:
+              - button "What do you work with? Hide" [expanded] [ref=e322]:
+                - text: What do you work with?
+                - generic [ref=e323]: Hide
+            - region [ref=e324]:
+              - paragraph [ref=e326]: Next.js, React and TypeScript on the front end, with Tailwind, shadcn/ui, GSAP and Framer Motion for interface and motion. On the back end I use Prisma with MySQL or PostgreSQL, MongoDB, Firebase and Auth.js.
+          - generic [ref=e327]:
+            - heading [level=3] [ref=e328]:
+              - button "Can non-developers edit what you build? Show" [ref=e329]:
+                - text: Can non-developers edit what you build?
+                - generic [ref=e330]: Show
+            - region:
+              - paragraph [ref=e331]: Yes. For Virtuosoft I built a drag-and-drop page builder on Puck with drafts, publishing and version history, so the team edits every page without touching code.
+          - generic [ref=e332]:
+            - heading [level=3] [ref=e333]:
+              - button "Have you built payments or multi-tenant products? Show" [ref=e334]:
+                - text: Have you built payments or multi-tenant products?
+                - generic [ref=e335]: Show
+            - region:
+              - paragraph [ref=e336]: Yes. Tenure uses Stripe subscriptions and Stripe Connect for rent payments, with one admin per organization and role-based access.
+          - generic [ref=e337]:
+            - heading [level=3] [ref=e338]:
+              - button "How do we get started? Show" [ref=e339]:
+                - text: How do we get started?
+                - generic [ref=e340]: Show
+            - region:
+              - paragraph [ref=e341]: Send a short note with what you want to build and your timeline. I'll reply with questions and a first plan.
+      - generic [ref=e342]:
+        - generic [ref=e343]:
+          - generic [ref=e344]:
+            - term [ref=e345]:
+              - generic [ref=e346]: 0+
+            - definition [ref=e347]: Products built end to end
+          - generic [ref=e348]:
+            - term [ref=e349]:
+              - generic [ref=e350]: 0+ Years
+            - definition [ref=e351]: Shipping production UIs
+          - generic [ref=e352]:
+            - term [ref=e353]:
+              - generic [ref=e354]: "0"
+            - definition [ref=e355]: Regional domains, one codebase
+        - generic [ref=e356]:
+          - generic [ref=e357]:
+            - heading "Your idea, my code. Let's connect." [level=2] [ref=e358]:
+              - generic [ref=e360]: Your
+              - generic [ref=e362]: idea,
+              - generic [ref=e364]: my
+              - generic [ref=e366]: code.
+              - generic [ref=e368]: Let's
+              - generic [ref=e370]: connect.
+            - paragraph [ref=e371]: Open to front-end and full-stack roles and freelance projects.
+            - list [ref=e372]:
+              - listitem [ref=e373]:
+                - generic [ref=e374]: "Gmail:"
+                - link "faisalsagheerqureshi@gmail.com" [ref=e375] [cursor=pointer]:
+                  - /url: mailto:faisalsagheerqureshi@gmail.com
+              - listitem [ref=e376]:
+                - generic [ref=e377]: "GitHub:"
+                - link "github.com/FaisalSagheer" [ref=e378] [cursor=pointer]:
+                  - /url: https://github.com/FaisalSagheer
+              - listitem [ref=e379]:
+                - generic [ref=e380]: "LinkedIn:"
+                - link "linkedin.com/in/faisal-sagheer" [ref=e381] [cursor=pointer]:
+                  - /url: https://linkedin.com/in/faisal-sagheer
+          - generic [ref=e383]:
+            - text: Website
+            - textbox [ref=e384]
+            - textbox "Name" [ref=e386]
+            - textbox "Email" [ref=e388]
+            - textbox "Tell me about your project" [ref=e390]
+            - status [ref=e391]
+            - button "Submit" [ref=e392]
+  - region "Notifications alt+T"

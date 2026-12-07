@@ -2,7 +2,7 @@ node_modules
 .next
 .claude
 .agents
-
+.playwright-cli
 # local env (Strapi URL, tokens, secrets)
 .env
 .env*.local
