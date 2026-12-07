@@ -1,14 +1,26 @@
 import type { Metadata } from "next";
 import { Syne, DM_Sans } from "next/font/google";
+import { getContent } from "@/features/content/queries";
 import "./globals.css";
 
 const syne = Syne({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-display", display: "swap" });
 const dm = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
-export const metadata: Metadata = {
-  title: "Faisal Sagheer Qureshi | Front End Developer",
-  description: "Front end developer building production interfaces in Next.js, React and TypeScript. Page builders, SaaS platforms and client sites.",
-};
+/** Page title, description and favicon come from Site settings in the admin (built-in star icon when none is set). */
+export async function generateMetadata(): Promise<Metadata> {
+  const { settings } = await getContent();
+  const custom = settings.faviconUrl;
+  return {
+    title: settings.metaTitle,
+    description: settings.metaDescription,
+    icons: custom
+      ? { icon: custom, apple: custom }
+      : {
+          icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.png", type: "image/png", sizes: "48x48" }],
+          apple: "/apple-touch-icon.png",
+        },
+  };
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

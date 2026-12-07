@@ -1,0 +1,46 @@
+import { z } from "zod";
+import { longText, requiredText, shortText, urlOrEmpty } from "@/features/admin/lib/form-helpers";
+
+/** Settings and all page copy. Mirrors SiteContent["settings"] / ["home"] in lib/content-types.ts. */
+
+const s = shortText(200);
+const t = longText(2000);
+
+export const NAV_SECTIONS = ["top", "journey", "work", "services", "contact"] as const;
+
+export const settingsSchema = z.object({
+  name: requiredText("Name", 120),
+  title: s,
+  location: s,
+  email: z.union([z.literal(""), z.email("Enter a valid email")]),
+  github: urlOrEmpty,
+  linkedin: urlOrEmpty,
+  cvUrl: urlOrEmpty,
+  /** Empty = the built-in star favicon. Defaults to "" so rows saved before this field existed still parse. */
+  faviconUrl: urlOrEmpty.default(""),
+  metaTitle: s,
+  metaDescription: t,
+  nav: z.array(z.object({ label: requiredText("Label", 40), section: z.enum(NAV_SECTIONS) })).min(1, "Keep at least one nav link").max(10),
+});
+
+export const homeSchema = z.object({
+  hero: z.object({ greeting: s, headingLine1: s, headingLine2: s, headingLine3: s, hireLabel: s, cvLabel: s }),
+  intro: z.object({ heading: s, summary: t, cards: z.array(z.object({ label: requiredText("Label", 60), value: requiredText("Value", 120) })).max(6) }),
+  journey: z.object({ heading: s, moreLabel: s, hideLabel: s }),
+  work: z.object({
+    heading: s, text: t, allTabLabel: s, visitLabel: s, visitLiveLabel: s, viewLabel: s,
+    privateLabel: s, privateNote: s, highlightsLabel: s, builtWithLabel: s, previousLabel: s, nextLabel: s,
+  }),
+  services: z.object({ heading: s, text: t, ctaLabel: s, usedOnLabel: s }),
+  faq: z.object({ heading: s, showLabel: s, hideLabel: s }),
+  contact: z.object({
+    heading: s, text: t,
+    stats: z.array(z.object({ value: z.coerce.number().int("Use a whole number").min(0), suffix: shortText(20), label: requiredText("Label", 80) })).max(6),
+    emailLabel: s, githubLabel: s, linkedinLabel: s,
+    formNamePlaceholder: s, formEmailPlaceholder: s, formMessagePlaceholder: s,
+    formSubmitLabel: s, formSentMessage: s, formErrorMessage: s,
+  }),
+});
+
+export const siteSchema = z.object({ settings: settingsSchema, home: homeSchema });
+export type SiteInput = z.infer<typeof siteSchema>;

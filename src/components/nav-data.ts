@@ -1,7 +1,4 @@
-export const sections = [
-  { id: "top", label: "Home" },
-  { id: "journey", label: "Journey" },
-  { id: "work", label: "Work" },
-  { id: "services", label: "Services" },
-  { id: "contact", label: "Contact" },
-] as const;
+import type { NavSection } from "@/lib/content-types";
+
+/** Page section ids, in page order. Nav labels come from the CMS (Site Settings → Nav). */
+export const SECTION_IDS: NavSection[] = ["top", "journey", "work", "services", "contact"];

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { sections } from "./nav-data";
+import { SECTION_IDS } from "./nav-data";
 
 /**
  * The id of the section whose top has passed the middle of the viewport.
@@ -10,9 +10,9 @@ import { sections } from "./nav-data";
 export function useActiveSection() {
   const [active, setActive] = useState<string>("top");
   useEffect(() => {
-    const els = sections
-      .filter((s) => s.id !== "top")
-      .map((s) => document.getElementById(s.id))
+    const els = SECTION_IDS
+      .filter((id) => id !== "top")
+      .map((id) => document.getElementById(id))
       .filter(Boolean) as HTMLElement[];
     let raf = 0;
     const update = () => {

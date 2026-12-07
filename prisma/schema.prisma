@@ -1,0 +1,90 @@
+// Portfolio backend: content edited in /admin, read by the public site.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+/// Admin users who can sign in to /admin.
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+/// Singleton row (id = 1): site settings and every heading/label on the page, validated by Zod.
+model SiteContent {
+  id        Int      @id @default(1)
+  settings  Json
+  home      Json
+  updatedAt DateTime @updatedAt
+}
+
+model Project {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String
+  tag       String    @default("")
+  category  String
+  href      String    @default("")
+  cover     String    @default("")
+  stack     Json      /// string[]
+  points    Json      /// string[]
+  order     Int       @default(0)
+  published Boolean   @default(true)
+  services  Service[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([order])
+}
+
+model Service {
+  id          String    @id @default(cuid())
+  title       String
+  description String    @db.Text
+  order       Int       @default(0)
+  published   Boolean   @default(true)
+  projects    Project[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([order])
+}
+
+model Experience {
+  id        String   @id @default(cuid())
+  role      String
+  company   String
+  period    String   @default("")
+  year      String   @default("")
+  note      String   @db.Text
+  current   Boolean  @default(false)
+  points    Json     /// string[]
+  tags      Json     /// string[]
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([order])
+}
+
+model Faq {
+  id        String   @id @default(cuid())
+  question  String   @db.VarChar(500)
+  answer    String   @db.Text
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([order])
+}
