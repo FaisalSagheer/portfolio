@@ -1,0 +1,65 @@
+"use server";
+import { createHash } from "node:crypto";
+import { headers } from "next/headers";
+import { revalidatePath } from "next/cache";
+import { db, hasDatabase } from "@/lib/db";
+import { requireAdmin } from "@/features/auth/guard";
+import { invalid, submittedValues, type ActionState } from "@/features/admin/lib/action-state";
+import { contactSchema } from "./schema";
+
+const PER_SENDER = { max: 3, minutes: 10 };
+const GLOBAL_PER_DAY = 200;
+
+async function senderHash() {
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  return createHash("sha256").update(`${ip}:${process.env.AUTH_SECRET ?? ""}`).digest("hex");
+}
+
+/** Public: the contact form. Saves the message for /admin/messages. */
+export async function submitMessage(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const parsed = contactSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return invalid(parsed.error, formData);
+
+  // Honeypot filled in: act as if it worked so bots don't learn anything, but save nothing.
+  if (parsed.data.website) return { ok: true };
+
+  if (!hasDatabase) {
+    return { ok: false, message: "Messages can't be sent right now. Please use the email address on this page.", values: submittedValues(formData) };
+  }
+
+  try {
+    const ipHash = await senderHash();
+    const since = new Date(Date.now() - PER_SENDER.minutes * 60_000);
+    const dayAgo = new Date(Date.now() - 86_400_000);
+    const [recent, today] = await Promise.all([
+      db.message.count({ where: { ipHash, createdAt: { gte: since } } }),
+      db.message.count({ where: { createdAt: { gte: dayAgo } } }),
+    ]);
+    if (recent >= PER_SENDER.max || today >= GLOBAL_PER_DAY) {
+      return { ok: false, message: "You've sent a few messages already. Please wait a few minutes and try again.", values: submittedValues(formData) };
+    }
+    const { name, email, message } = parsed.data;
+    await db.message.create({ data: { name, email, body: message, ipHash } });
+  } catch (err) {
+    console.error("[messages] could not save message:", (err as Error).message);
+    return { ok: false, message: "Something went wrong sending your message. Please try again, or use the email address on this page.", values: submittedValues(formData) };
+  }
+
+  revalidatePath("/admin", "layout");
+  return { ok: true };
+}
+
+/** Admin: mark a message read or unread. */
+export async function setMessageRead(id: string, read: boolean) {
+  await requireAdmin();
+  await db.message.update({ where: { id }, data: { read } });
+  revalidatePath("/admin", "layout");
+}
+
+/** Admin: delete a message. */
+export async function deleteMessage(id: string) {
+  await requireAdmin();
+  await db.message.delete({ where: { id } });
+  revalidatePath("/admin", "layout");
+}

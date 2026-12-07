@@ -118,7 +118,7 @@
       "formEmailPlaceholder": "Email",
       "formMessagePlaceholder": "Tell me about your project",
       "formSubmitLabel": "Submit",
-      "formSentMessage": "Your mail app should open with the message ready to send.",
+      "formSentMessage": "Thanks, I've got your message and will reply soon.",
       "formErrorMessage": "Please add your name, a valid email and a message of at least 10 characters."
     }
   },
@@ -149,12 +149,12 @@
         "Three regional domains (.co, .uk, Saudi Arabia) served from one codebase, media on Cloudflare R2."
       ],
       "caseStudy": true,
-      "summary": "The Virtuosoft company website and the drag-and-drop page builder behind it, so non-developers can edit every page.",
+      "summary": "The Virtuosoft company website and the Puck page builder the team uses to edit it.",
       "role": "Front End Developer",
       "period": "Jan 2026 to Present",
-      "context": "The team needed to edit every page of a live company site without a developer, and serve three regional domains (.co, .uk and Saudi Arabia) from one codebase.",
-      "approach": "I built the site in Next.js, TypeScript, shadcn and Tailwind CSS, with light and dark themes and animations in GSAP, Framer Motion and Three.js. Pages are made of Puck drag-and-drop blocks with per-device spacing, colour and type controls, plus drafts, publishing and version history.\n\nThe backend runs on Prisma, MySQL and Auth.js, with permission checks, R2 uploads and HTML sanitising. Tailwind classes entered in the admin compile on the server at publish time, so custom styles go live without a rebuild.",
-      "outcome": "Non-developers edit every page and change logos, brand colours and fonts without code. All three regional domains run from one codebase, with media on Cloudflare R2."
+      "context": "Non-developers on the team had to be able to edit every page of the live site, and one codebase had to serve three regional domains: .co, .uk and Saudi Arabia.",
+      "approach": "I built the site in Next.js, TypeScript, shadcn and Tailwind CSS, with light and dark themes and animations in GSAP, Framer Motion and Three.js. Each page is a stack of Puck drag-and-drop blocks, and edits go through drafts, publishing and version history.\n\nThe backend runs on Prisma, MySQL and Auth.js, with permission checks, R2 uploads and HTML sanitising.",
+      "outcome": "Non-developers now publish page changes themselves."
     },
     {
       "slug": "tenure",
@@ -178,11 +178,11 @@
         "Documents on R2, SendGrid email notifications and real-time messaging between managers and tenants."
       ],
       "caseStudy": true,
-      "summary": "A multi-tenant property management SaaS with dashboards for admins, managers and tenants.",
+      "summary": "A multi-tenant property management SaaS.",
       "role": "",
       "period": "",
       "context": "",
-      "approach": "Tenure covers properties, units, leases, rent collection, maintenance and financial reporting. It's built with Next.js, TypeScript, MongoDB and Auth.js.\n\nStripe subscriptions handle paid property packages, and Stripe Connect lets tenants pay rent to managers, with automated invoicing. Documents are stored on Cloudflare R2, with SendGrid email notifications and real-time messaging between managers and tenants.",
+      "approach": "Tenure runs on Next.js, TypeScript, MongoDB and Auth.js, with separate dashboards for admins, managers and tenants. Payments go through Stripe, and documents are stored on Cloudflare R2.",
       "outcome": ""
     },
     {
@@ -209,11 +209,11 @@
         "Phone biometric attendance with location checks that detect faked locations."
       ],
       "caseStudy": true,
-      "summary": "An HR and project management app, built solo to improve the company's existing app.",
+      "summary": "HR and project management in one app.",
       "role": "Solo developer",
       "period": "",
       "context": "",
-      "approach": "The app covers employees, org chart, attendance, leave, recruitment, reviews, training, payroll and assets. I added project management on top: projects, tasks and subtasks, timesheets and team members.\n\nAttendance works by phone biometrics, with location checks that detect faked locations. It's built with Next.js, TypeScript, Tailwind v4, Prisma, MySQL and Auth.js.",
+      "approach": "I built it alone, as an upgrade to the company's existing app.",
       "outcome": ""
     },
     {
@@ -237,11 +237,11 @@
         "A Gemini assistant on every project page reads the page and project numbers and suggests changes."
       ],
       "caseStudy": true,
-      "summary": "One workspace that combines Google Search Console, Analytics and Merchant Center.",
+      "summary": "A workspace that puts each client's search, analytics and shopping data side by side.",
       "role": "Freelance",
       "period": "",
       "context": "",
-      "approach": "Each client gets its own project with role-based permissions, pulling data from the Search Console, Analytics and Merchant Center APIs. A Gemini assistant on every project page reads the page and project numbers and suggests changes. It's built with Next.js, MySQL and shadcn/ui.",
+      "approach": "It pulls each client's data in through Google's APIs.",
       "outcome": ""
     },
     {
@@ -263,11 +263,11 @@
         "Contact forms with EmailJS and downloadable policy PDFs."
       ],
       "caseStudy": true,
-      "summary": "The website for Little Garden Gate Nursery, designed and built end to end.",
+      "summary": "The website for Little Garden Gate Nursery.",
       "role": "Design and development (freelance)",
       "period": "",
       "context": "",
-      "approach": "I planned the page structure, wrote the copy and built the site in Next.js 14, TypeScript, Tailwind and shadcn/ui. It includes a session and fee section with a Book a Tour button, contact forms through EmailJS and downloadable policy PDFs.",
+      "approach": "I handled the whole site, from page structure and copy to the build in Next.js 14, TypeScript, Tailwind and shadcn/ui.",
       "outcome": ""
     }
   ],

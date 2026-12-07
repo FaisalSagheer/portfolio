@@ -15,7 +15,8 @@ const SECTIONS = [
 const fmt = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" });
 
 export default async function OverviewPage() {
-  const [counts, drafts, site, latest] = await Promise.all([
+  const [unread, counts, drafts, site, latest] = await Promise.all([
+    db.message.count({ where: { read: false } }),
     Promise.all([db.project.count(), db.service.count(), db.experience.count(), db.faq.count()]),
     Promise.all([
       db.project.count({ where: { published: false } }), db.service.count({ where: { published: false } }),
@@ -33,6 +34,16 @@ export default async function OverviewPage() {
         description="Each row is a part of the one-page portfolio. Saving anything here updates the live page immediately."
         actions={<Button nativeButton={false} render={<Link href="/admin/projects/new" />}>New project</Button>}
       />
+
+      {unread > 0 && (
+        <Link href="/admin/messages" className="group flex items-center justify-between gap-6 rounded-2xl bg-primary px-6 py-5 text-primary-foreground transition hover:brightness-105">
+          <span className="flex flex-col gap-0.5">
+            <span className="text-lg font-semibold">{unread} unread {unread === 1 ? "message" : "messages"}</span>
+            <span className="text-sm opacity-75">From the contact form</span>
+          </span>
+          <ArrowRightIcon className="transition-transform group-hover:translate-x-1" />
+        </Link>
+      )}
 
       <ol className="flex flex-col">
         {SECTIONS.map((s, i) => (

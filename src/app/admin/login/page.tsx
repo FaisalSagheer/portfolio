@@ -5,7 +5,7 @@ import { LoginForm } from "@/features/auth/components/LoginForm";
 import { LoginScreen } from "@/features/auth/components/LoginScreen";
 import { getContent } from "@/features/content/queries";
 
-export const metadata: Metadata = { title: "Sign in · Backstage", robots: { index: false } };
+export const metadata: Metadata = { title: "Sign in · Dashboard", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function LoginPage() {

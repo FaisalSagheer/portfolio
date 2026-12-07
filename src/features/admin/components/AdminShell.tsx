@@ -2,10 +2,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { ArrowUpRightIcon, BriefcaseBusinessIcon, FolderKanbanIcon, LayoutDashboardIcon, LogOutIcon, MessageCircleQuestionIcon, PanelsTopLeftIcon, Settings2Icon } from "lucide-react";
+import { ArrowUpRightIcon, BriefcaseBusinessIcon, FolderKanbanIcon, InboxIcon, LayoutDashboardIcon, LogOutIcon, MessageCircleQuestionIcon, PanelsTopLeftIcon, Settings2Icon } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader,
-  SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger,
+  SidebarInset, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -22,22 +22,27 @@ const CONTENT: NavItem[] = [
   { href: "/admin/faqs", label: "FAQs", icon: MessageCircleQuestionIcon },
 ];
 const SITE: NavItem[] = [{ href: "/admin/site", label: "Site & copy", icon: Settings2Icon }];
+const INBOX: NavItem[] = [{ href: "/admin/messages", label: "Messages", icon: InboxIcon }];
 
-/** Backstage shell: sidebar navigation, header with a link to the live site, and sign out. */
-export function AdminShell({ user, children }: { user: { name?: string | null; email?: string | null }; children: ReactNode }) {
+/** Dashboard shell: sidebar navigation, header with a link to the live site, and sign out. */
+export function AdminShell({ user, unread = 0, children }: { user: { name?: string | null; email?: string | null }; unread?: number; children: ReactNode }) {
   const pathname = usePathname();
   const isActive = (href: string, exact?: boolean) => (exact ? pathname === href : pathname.startsWith(href));
-  const current = [...CONTENT, ...SITE].find((i) => isActive(i.href, i.exact));
+  const current = [...CONTENT, ...SITE, ...INBOX].find((i) => isActive(i.href, i.exact));
 
-  const renderItems = (items: NavItem[]) =>
-    items.map((item) => (
-      <SidebarMenuItem key={item.href}>
-        <SidebarMenuButton isActive={isActive(item.href, item.exact)} tooltip={item.label} render={<Link href={item.href} />}>
-          <item.icon />
-          <span>{item.label}</span>
-        </SidebarMenuButton>
-      </SidebarMenuItem>
-    ));
+  const renderItems = (items: NavItem[], badge?: (href: string) => number) =>
+    items.map((item) => {
+      const count = badge?.(item.href) ?? 0;
+      return (
+        <SidebarMenuItem key={item.href}>
+          <SidebarMenuButton isActive={isActive(item.href, item.exact)} tooltip={count ? `${item.label} (${count} unread)` : item.label} render={<Link href={item.href} />}>
+            <item.icon />
+            <span>{item.label}</span>
+          </SidebarMenuButton>
+          {count > 0 && <SidebarMenuBadge aria-label={`${count} unread`}>{count}</SidebarMenuBadge>}
+        </SidebarMenuItem>
+      );
+    });
 
   return (
     <SidebarProvider>
@@ -46,7 +51,7 @@ export function AdminShell({ user, children }: { user: { name?: string | null; e
           <Link href="/admin" className="flex items-center gap-3 px-1 py-2">
             <span className="size-8 shrink-0"><SpinningStar className="size-8" /></span>
             <span className="flex flex-col leading-tight group-data-[collapsible=icon]:hidden">
-              <span className="display text-sm">Backstage</span>
+              <span className="display text-sm">Dashboard</span>
               <span className="text-xs text-muted-foreground">Portfolio admin</span>
             </span>
           </Link>
@@ -55,6 +60,10 @@ export function AdminShell({ user, children }: { user: { name?: string | null; e
           <SidebarGroup>
             <SidebarGroupLabel>Content</SidebarGroupLabel>
             <SidebarGroupContent><SidebarMenu>{renderItems(CONTENT)}</SidebarMenu></SidebarGroupContent>
+          </SidebarGroup>
+          <SidebarGroup>
+            <SidebarGroupLabel>Inbox</SidebarGroupLabel>
+            <SidebarGroupContent><SidebarMenu>{renderItems(INBOX, () => unread)}</SidebarMenu></SidebarGroupContent>
           </SidebarGroup>
           <SidebarGroup>
             <SidebarGroupLabel>Site</SidebarGroupLabel>

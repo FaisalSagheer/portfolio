@@ -87,6 +87,21 @@ model Experience {
   @@index([order])
 }
 
+/// Contact form submissions, read in /admin/messages.
+model Message {
+  id        String   @id @default(cuid())
+  name      String   @db.VarChar(120)
+  email     String   @db.VarChar(191)
+  body      String   @db.Text
+  read      Boolean  @default(false)
+  /// SHA-256 of the sender's IP + AUTH_SECRET: lets us rate-limit without storing the IP.
+  ipHash    String   @db.Char(64)
+  createdAt DateTime @default(now())
+
+  @@index([read, createdAt])
+  @@index([ipHash, createdAt])
+}
+
 model Faq {
   id        String   @id @default(cuid())
   question  String   @db.VarChar(500)
