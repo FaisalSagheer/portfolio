@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useContent } from "./ContentProvider";
@@ -175,6 +176,13 @@ export function Coverflow() {
                     </a>
                   ) : (
                     <p className="rounded-2xl border border-white/10 px-5 py-4 text-sm text-mute">{L.privateNote}</p>
+                  )}
+                  {dp.caseStudy && (
+                    <Link href={`/work/${dp.slug}`}
+                      className="group mt-3 flex items-center justify-between rounded-full border border-white/15 py-3.5 pl-6 pr-3 text-sm font-semibold text-white transition hover:border-accent hover:text-accent">
+                      {L.caseStudyLabel}
+                      <span aria-hidden className="grid size-8 place-items-center rounded-full bg-white/10 transition-transform group-hover:translate-x-1">→</span>
+                    </Link>
                   )}
                 </div>
               </aside>

@@ -130,6 +130,47 @@ export function ProjectForm({ project }: { project?: ProjectRow | null }) {
 
       <Card>
         <CardHeader>
+          <CardTitle>Case study</CardTitle>
+          <CardDescription>
+            A full page at /work/{slug || "your-slug"}, linked from the project dialog. Empty sections are hidden.
+            The highlights and stack above are reused there.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <FieldGroup>
+            <Field orientation="horizontal">
+              <Switch id="caseStudy" name="caseStudy" defaultChecked={project?.caseStudy ?? false} />
+              <FieldLabel htmlFor="caseStudy">Publish the case study page</FieldLabel>
+              {project?.caseStudy && project.slug ? (
+                <a href={`/work/${project.slug}`} target="_blank" rel="noreferrer" className="ml-auto text-sm text-primary underline-offset-4 hover:underline">View page ↗</a>
+              ) : null}
+            </Field>
+            <FormField name="summary" label="Summary" description="One or two sentences under the title." errors={e}>
+              {(inv) => <Textarea id="summary" name="summary" rows={2} defaultValue={v?.summary ?? project?.summary ?? ""} aria-invalid={inv} />}
+            </FormField>
+            <div className="grid gap-6 sm:grid-cols-2">
+              <FormField name="role" label="Your role" description="e.g. “Front End Developer”" errors={e}>
+                {(inv) => <Input id="role" name="role" defaultValue={v?.role ?? project?.role} aria-invalid={inv} />}
+              </FormField>
+              <FormField name="period" label="When" description="e.g. “Jan 2026 to Present”" errors={e}>
+                {(inv) => <Input id="period" name="period" defaultValue={v?.period ?? project?.period} aria-invalid={inv} />}
+              </FormField>
+            </div>
+            <FormField name="context" label="The brief" description="What was needed and why. Blank lines start new paragraphs." errors={e}>
+              {(inv) => <Textarea id="context" name="context" rows={4} defaultValue={v?.context ?? project?.context ?? ""} aria-invalid={inv} />}
+            </FormField>
+            <FormField name="approach" label="How it was built" description="Your decisions and the build itself." errors={e}>
+              {(inv) => <Textarea id="approach" name="approach" rows={8} defaultValue={v?.approach ?? project?.approach ?? ""} aria-invalid={inv} />}
+            </FormField>
+            <FormField name="outcome" label="Outcome" description="What changed for the client or users. Only facts you can stand behind." errors={e}>
+              {(inv) => <Textarea id="outcome" name="outcome" rows={4} defaultValue={v?.outcome ?? project?.outcome ?? ""} aria-invalid={inv} />}
+            </FormField>
+          </FieldGroup>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
           <CardTitle>Visibility</CardTitle>
         </CardHeader>
         <CardContent>

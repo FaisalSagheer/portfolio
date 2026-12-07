@@ -1,0 +1,8 @@
+-- AlterTable
+ALTER TABLE `Project` ADD COLUMN `approach` TEXT NULL,
+    ADD COLUMN `caseStudy` BOOLEAN NOT NULL DEFAULT false,
+    ADD COLUMN `context` TEXT NULL,
+    ADD COLUMN `outcome` TEXT NULL,
+    ADD COLUMN `period` VARCHAR(191) NOT NULL DEFAULT '',
+    ADD COLUMN `role` VARCHAR(191) NOT NULL DEFAULT '',
+    ADD COLUMN `summary` TEXT NULL;

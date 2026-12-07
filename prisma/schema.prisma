@@ -39,6 +39,16 @@ model Project {
   points    Json      /// string[]
   order     Int       @default(0)
   published Boolean   @default(true)
+
+  /// Case study page at /work/<slug>; shown only when caseStudy is true. Empty sections are hidden.
+  caseStudy Boolean   @default(false)
+  summary   String?   @db.Text
+  role      String    @default("")
+  period    String    @default("")
+  context   String?   @db.Text
+  approach  String?   @db.Text
+  outcome   String?   @db.Text
+
   services  Service[]
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt

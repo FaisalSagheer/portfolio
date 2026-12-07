@@ -11,6 +11,14 @@ export type Project = {
   cover: string;
   stack: string[];
   points: string[];
+  /** Case study at /work/<slug> (only when `caseStudy` is true; empty text sections are hidden). */
+  caseStudy: boolean;
+  summary: string;
+  role: string;
+  period: string;
+  context: string;
+  approach: string;
+  outcome: string;
 };
 
 export type SiteContent = {
@@ -26,6 +34,7 @@ export type SiteContent = {
     work: {
       heading: string; text: string; allTabLabel: string; visitLabel: string; visitLiveLabel: string; viewLabel: string;
       privateLabel: string; privateNote: string; highlightsLabel: string; builtWithLabel: string; previousLabel: string; nextLabel: string;
+      caseStudyLabel: string;
     };
     services: { heading: string; text: string; ctaLabel: string; usedOnLabel: string };
     faq: { heading: string; showLabel: string; hideLabel: string };

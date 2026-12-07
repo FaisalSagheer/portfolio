@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { checkbox, lines, orderField, requiredText, shortText, urlOrEmpty } from "@/features/admin/lib/form-helpers";
+import { checkbox, lines, longText, orderField, requiredText, shortText, urlOrEmpty } from "@/features/admin/lib/form-helpers";
+
+/** Empty textarea → null in the database (so the section is hidden on the page). */
+const optionalText = (max: number) => longText(max).transform((v) => v || null);
 
 export const PROJECT_CATEGORIES = ["Company", "SaaS", "Internal", "Freelance"] as const;
 
@@ -19,6 +22,14 @@ export const projectSchema = z.object({
   points: lines("highlight", 12),
   order: orderField,
   published: checkbox,
+  // Case study (/work/<slug>)
+  caseStudy: checkbox,
+  summary: optionalText(400),
+  role: shortText(80),
+  period: shortText(60),
+  context: optionalText(3000),
+  approach: optionalText(6000),
+  outcome: optionalText(3000),
 });
 
 export type ProjectInput = z.infer<typeof projectSchema>;

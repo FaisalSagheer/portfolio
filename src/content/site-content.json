@@ -11,11 +11,26 @@
     "metaTitle": "Faisal Sagheer Qureshi | Front End Developer",
     "metaDescription": "Front end developer building production interfaces in Next.js, React and TypeScript. Page builders, SaaS platforms and client sites.",
     "nav": [
-      { "label": "Home", "section": "top" },
-      { "label": "Journey", "section": "journey" },
-      { "label": "Work", "section": "work" },
-      { "label": "Services", "section": "services" },
-      { "label": "Contact", "section": "contact" }
+      {
+        "label": "Home",
+        "section": "top"
+      },
+      {
+        "label": "Journey",
+        "section": "journey"
+      },
+      {
+        "label": "Work",
+        "section": "work"
+      },
+      {
+        "label": "Services",
+        "section": "services"
+      },
+      {
+        "label": "Contact",
+        "section": "contact"
+      }
     ]
   },
   "home": {
@@ -31,12 +46,25 @@
       "heading": "From idea to execution, I build interfaces that hold up.",
       "summary": "I have developed production interfaces in Next.js, React and TypeScript. At Virtuosoft I built the company site, a drag-and-drop page builder that lets non-developers edit every page, and the Prisma and MySQL backend behind it, using Claude Code for development and debugging. Before that I built author websites for ghostwriting clients at interac8, and I've also built Tenure, a property management SaaS with Stripe Connect payments.",
       "cards": [
-        { "label": "Currently", "value": "Virtuosoft · Front End Developer" },
-        { "label": "Stack", "value": "Next.js · React · TypeScript" },
-        { "label": "Based in", "value": "Karachi, Pakistan" }
+        {
+          "label": "Currently",
+          "value": "Virtuosoft · Front End Developer"
+        },
+        {
+          "label": "Stack",
+          "value": "Next.js · React · TypeScript"
+        },
+        {
+          "label": "Based in",
+          "value": "Karachi, Pakistan"
+        }
       ]
     },
-    "journey": { "heading": "Where I've worked, year by year", "moreLabel": "More", "hideLabel": "Hide" },
+    "journey": {
+      "heading": "Where I've worked, year by year",
+      "moreLabel": "More",
+      "hideLabel": "Hide"
+    },
     "work": {
       "heading": "Selected work",
       "text": "Products I've built for companies and clients. Use the tabs or the arrow keys.",
@@ -49,7 +77,8 @@
       "highlightsLabel": "Highlights",
       "builtWithLabel": "Built with",
       "previousLabel": "← Previous",
-      "nextLabel": "Next →"
+      "nextLabel": "Next →",
+      "caseStudyLabel": "Read the case study"
     },
     "services": {
       "heading": "What I can build for you",
@@ -57,14 +86,30 @@
       "ctaLabel": "Let's talk",
       "usedOnLabel": "Used on"
     },
-    "faq": { "heading": "Common questions", "showLabel": "Show", "hideLabel": "Hide" },
+    "faq": {
+      "heading": "Common questions",
+      "showLabel": "Show",
+      "hideLabel": "Hide"
+    },
     "contact": {
       "heading": "Your idea, my code. Let's connect.",
       "text": "Open to front-end and full-stack roles and freelance projects.",
       "stats": [
-        { "value": 5, "suffix": "+", "label": "Products built end to end" },
-        { "value": 2, "suffix": "+ Years", "label": "Shipping production UIs" },
-        { "value": 3, "suffix": "", "label": "Regional domains, one codebase" }
+        {
+          "value": 5,
+          "suffix": "+",
+          "label": "Products built end to end"
+        },
+        {
+          "value": 2,
+          "suffix": "+ Years",
+          "label": "Shipping production UIs"
+        },
+        {
+          "value": 3,
+          "suffix": "",
+          "label": "Regional domains, one codebase"
+        }
       ],
       "emailLabel": "Gmail",
       "githubLabel": "GitHub",
@@ -85,13 +130,31 @@
       "category": "Company",
       "href": "https://virtuosoft.co",
       "cover": "/projects/1.png",
-      "stack": ["Next.js 16", "TypeScript", "Tailwind v4", "Prisma", "MySQL", "Auth.js", "Puck", "Cloudflare R2", "GSAP", "Three.js"],
+      "stack": [
+        "Next.js 16",
+        "TypeScript",
+        "Tailwind v4",
+        "Prisma",
+        "MySQL",
+        "Auth.js",
+        "Puck",
+        "Cloudflare R2",
+        "GSAP",
+        "Three.js"
+      ],
       "points": [
         "Per-device spacing, colour and type controls on every drag-and-drop block.",
         "Admin-entered Tailwind classes compile on the server at publish time, so custom styles go live without a rebuild.",
         "Site settings and a custom font library: admins change logos, brand colours and fonts without code.",
         "Three regional domains (.co, .uk, Saudi Arabia) served from one codebase, media on Cloudflare R2."
-      ]
+      ],
+      "caseStudy": true,
+      "summary": "The Virtuosoft company website and the drag-and-drop page builder behind it, so non-developers can edit every page.",
+      "role": "Front End Developer",
+      "period": "Jan 2026 to Present",
+      "context": "The team needed to edit every page of a live company site without a developer, and serve three regional domains (.co, .uk and Saudi Arabia) from one codebase.",
+      "approach": "I built the site in Next.js, TypeScript, shadcn and Tailwind CSS, with light and dark themes and animations in GSAP, Framer Motion and Three.js. Pages are made of Puck drag-and-drop blocks with per-device spacing, colour and type controls, plus drafts, publishing and version history.\n\nThe backend runs on Prisma, MySQL and Auth.js, with permission checks, R2 uploads and HTML sanitising. Tailwind classes entered in the admin compile on the server at publish time, so custom styles go live without a rebuild.",
+      "outcome": "Non-developers edit every page and change logos, brand colours and fonts without code. All three regional domains run from one codebase, with media on Cloudflare R2."
     },
     {
       "slug": "tenure",
@@ -100,12 +163,27 @@
       "category": "SaaS",
       "href": "https://propertymanagement-omega.vercel.app",
       "cover": "/projects/2.png",
-      "stack": ["Next.js", "TypeScript", "MongoDB", "Auth.js", "Stripe Connect", "Cloudflare R2", "Tailwind"],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "MongoDB",
+        "Auth.js",
+        "Stripe Connect",
+        "Cloudflare R2",
+        "Tailwind"
+      ],
       "points": [
         "Properties, units, leases, rent collection, maintenance and financial reporting, with dashboards for admins, managers and tenants.",
         "Stripe subscriptions for paid property packages, plus Stripe Connect so tenants pay rent to managers, with automated invoicing.",
         "Documents on R2, SendGrid email notifications and real-time messaging between managers and tenants."
-      ]
+      ],
+      "caseStudy": true,
+      "summary": "A multi-tenant property management SaaS with dashboards for admins, managers and tenants.",
+      "role": "",
+      "period": "",
+      "context": "",
+      "approach": "Tenure covers properties, units, leases, rent collection, maintenance and financial reporting. It's built with Next.js, TypeScript, MongoDB and Auth.js.\n\nStripe subscriptions handle paid property packages, and Stripe Connect lets tenants pay rent to managers, with automated invoicing. Documents are stored on Cloudflare R2, with SendGrid email notifications and real-time messaging between managers and tenants.",
+      "outcome": ""
     },
     {
       "slug": "business",
@@ -114,12 +192,29 @@
       "category": "Internal",
       "href": "https://businessmanagement-theta.vercel.app",
       "cover": "/projects/3.png",
-      "stack": ["Next.js", "TypeScript", "Tailwind v4", "Prisma", "MySQL", "Auth.js", "R2", "GSAP", "Three.js"],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind v4",
+        "Prisma",
+        "MySQL",
+        "Auth.js",
+        "R2",
+        "GSAP",
+        "Three.js"
+      ],
       "points": [
         "Built solo to improve the company's existing app: employees, org chart, attendance, leave, recruitment, reviews, training, payroll and assets.",
         "Added project management: projects, tasks and subtasks, timesheets and team members.",
         "Phone biometric attendance with location checks that detect faked locations."
-      ]
+      ],
+      "caseStudy": true,
+      "summary": "An HR and project management app, built solo to improve the company's existing app.",
+      "role": "Solo developer",
+      "period": "",
+      "context": "",
+      "approach": "The app covers employees, org chart, attendance, leave, recruitment, reviews, training, payroll and assets. I added project management on top: projects, tasks and subtasks, timesheets and team members.\n\nAttendance works by phone biometrics, with location checks that detect faked locations. It's built with Next.js, TypeScript, Tailwind v4, Prisma, MySQL and Auth.js.",
+      "outcome": ""
     },
     {
       "slug": "seo",
@@ -128,11 +223,26 @@
       "category": "Freelance",
       "href": "",
       "cover": "/projects/4.png",
-      "stack": ["Next.js", "MySQL", "shadcn/ui", "Search Console API", "Analytics API", "Merchant Center API", "Gemini"],
+      "stack": [
+        "Next.js",
+        "MySQL",
+        "shadcn/ui",
+        "Search Console API",
+        "Analytics API",
+        "Merchant Center API",
+        "Gemini"
+      ],
       "points": [
         "One workspace combining Google Search Console, Analytics and Merchant Center, with per-client projects and role-based permissions.",
         "A Gemini assistant on every project page reads the page and project numbers and suggests changes."
-      ]
+      ],
+      "caseStudy": true,
+      "summary": "One workspace that combines Google Search Console, Analytics and Merchant Center.",
+      "role": "Freelance",
+      "period": "",
+      "context": "",
+      "approach": "Each client gets its own project with role-based permissions, pulling data from the Search Console, Analytics and Merchant Center APIs. A Gemini assistant on every project page reads the page and project numbers and suggests changes. It's built with Next.js, MySQL and shadcn/ui.",
+      "outcome": ""
     },
     {
       "slug": "nursery",
@@ -141,18 +251,61 @@
       "category": "Freelance",
       "href": "https://littlegardengatenursery.com",
       "cover": "/projects/5.png",
-      "stack": ["Next.js 14", "TypeScript", "Tailwind", "shadcn/ui", "EmailJS"],
+      "stack": [
+        "Next.js 14",
+        "TypeScript",
+        "Tailwind",
+        "shadcn/ui",
+        "EmailJS"
+      ],
       "points": [
         "Designed and built the site end to end: page structure, copy, and a session and fee section with a Book a Tour button.",
         "Contact forms with EmailJS and downloadable policy PDFs."
-      ]
+      ],
+      "caseStudy": true,
+      "summary": "The website for Little Garden Gate Nursery, designed and built end to end.",
+      "role": "Design and development (freelance)",
+      "period": "",
+      "context": "",
+      "approach": "I planned the page structure, wrote the copy and built the site in Next.js 14, TypeScript, Tailwind and shadcn/ui. It includes a session and fee section with a Book a Tour button, contact forms through EmailJS and downloadable policy PDFs.",
+      "outcome": ""
     }
   ],
   "services": [
-    { "title": "Product front ends", "description": "Dashboards, SaaS interfaces and admin tools in Next.js and TypeScript.", "projects": ["tenure", "business", "seo"] },
-    { "title": "Page builders & CMS", "description": "Editable sites where the team publishes without developers.", "projects": ["virtuosoft"] },
-    { "title": "Marketing sites", "description": "Fast, responsive sites with considered motion.", "projects": ["virtuosoft", "nursery"] },
-    { "title": "Back-end & auth", "description": "Prisma, Auth.js, roles, uploads and payments.", "projects": ["virtuosoft", "tenure", "business", "seo"] }
+    {
+      "title": "Product front ends",
+      "description": "Dashboards, SaaS interfaces and admin tools in Next.js and TypeScript.",
+      "projects": [
+        "tenure",
+        "business",
+        "seo"
+      ]
+    },
+    {
+      "title": "Page builders & CMS",
+      "description": "Editable sites where the team publishes without developers.",
+      "projects": [
+        "virtuosoft"
+      ]
+    },
+    {
+      "title": "Marketing sites",
+      "description": "Fast, responsive sites with considered motion.",
+      "projects": [
+        "virtuosoft",
+        "nursery"
+      ]
+    },
+    {
+      "title": "Back-end & auth",
+      "description": "Prisma, Auth.js, roles, uploads and payments.",
+      "projects": [
+        "virtuosoft",
+        "tenure",
+        "business",
+        "seo"
+      ]
+    }
   ],
   "experience": [
     {
@@ -169,7 +322,12 @@
         "Directed an intern on bug-finding tasks.",
         "Used Claude Code to assist with development and debugging."
       ],
-      "tags": ["Next.js", "Puck", "Auth.js", "Claude Code"]
+      "tags": [
+        "Next.js",
+        "Puck",
+        "Auth.js",
+        "Claude Code"
+      ]
     },
     {
       "role": "Front End Developer",
@@ -183,7 +341,11 @@
         "Worked directly with clients to build and update their sites.",
         "Added animations and transitions with Framer Motion."
       ],
-      "tags": ["Next.js", "shadcn", "Framer Motion"]
+      "tags": [
+        "Next.js",
+        "shadcn",
+        "Framer Motion"
+      ]
     },
     {
       "role": "Front End Developer Intern",
@@ -196,13 +358,28 @@
         "Built a student job-posting site on Firebase with a real-time database, role-based access and login.",
         "Developed the interface of a live app in Tailwind CSS and maintained it in production, including performance work."
       ],
-      "tags": ["Firebase", "Tailwind"]
+      "tags": [
+        "Firebase",
+        "Tailwind"
+      ]
     }
   ],
   "faqs": [
-    { "question": "What do you work with?", "answer": "Next.js, React and TypeScript on the front end, with Tailwind, shadcn/ui, GSAP and Framer Motion for interface and motion. On the back end I use Prisma with MySQL or PostgreSQL, MongoDB, Firebase and Auth.js." },
-    { "question": "Can non-developers edit what you build?", "answer": "Yes. For Virtuosoft I built a drag-and-drop page builder on Puck with drafts, publishing and version history, so the team edits every page without touching code." },
-    { "question": "Have you built payments or multi-tenant products?", "answer": "Yes. Tenure uses Stripe subscriptions and Stripe Connect for rent payments, with one admin per organization and role-based access." },
-    { "question": "How do we get started?", "answer": "Send a short note with what you want to build and your timeline. I'll reply with questions and a first plan." }
+    {
+      "question": "What do you work with?",
+      "answer": "Next.js, React and TypeScript on the front end, with Tailwind, shadcn/ui, GSAP and Framer Motion for interface and motion. On the back end I use Prisma with MySQL or PostgreSQL, MongoDB, Firebase and Auth.js."
+    },
+    {
+      "question": "Can non-developers edit what you build?",
+      "answer": "Yes. For Virtuosoft I built a drag-and-drop page builder on Puck with drafts, publishing and version history, so the team edits every page without touching code."
+    },
+    {
+      "question": "Have you built payments or multi-tenant products?",
+      "answer": "Yes. Tenure uses Stripe subscriptions and Stripe Connect for rent payments, with one admin per organization and role-based access."
+    },
+    {
+      "question": "How do we get started?",
+      "answer": "Send a short note with what you want to build and your timeline. I'll reply with questions and a first plan."
+    }
   ]
 }

@@ -41,6 +41,20 @@ async function main() {
     console.log(`✓ ${content.projects.length} projects, ${content.services.length} services`);
   } else console.log("• Projects already exist, skipped projects/services");
 
+  // Case studies: fill drafts into projects that don't have one yet (never overwrites text edited in /admin).
+  let filled = 0;
+  for (const p of content.projects) {
+    const r = await db.project.updateMany({
+      where: { slug: p.slug, summary: null, context: null, approach: null, outcome: null },
+      data: {
+        caseStudy: p.caseStudy, summary: p.summary || null, role: p.role, period: p.period,
+        context: p.context || null, approach: p.approach || null, outcome: p.outcome || null,
+      },
+    });
+    filled += r.count;
+  }
+  console.log(filled ? `✓ Case-study drafts added to ${filled} project(s)` : "• Case studies already filled, skipped");
+
   if ((await db.experience.count()) === 0) {
     for (const [order, e] of content.experience.entries()) {
       await db.experience.create({ data: { role: e.role, company: e.company, period: e.period, year: e.year, note: e.note, current: e.current, points: e.points, tags: e.tags, order } });

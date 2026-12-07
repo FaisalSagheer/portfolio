@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { asStringArray } from "@/features/admin/lib/form-helpers";
 
 export type ProjectRow = Awaited<ReturnType<typeof listProjects>>[number];
+// Case-study fields (summary, role, period, context, approach, outcome, caseStudy) come straight from the row.
 
 export async function listProjects() {
   const rows = await db.project.findMany({ orderBy: [{ order: "asc" }, { createdAt: "asc" }] });

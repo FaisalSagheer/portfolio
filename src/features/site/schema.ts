@@ -30,6 +30,8 @@ export const homeSchema = z.object({
   work: z.object({
     heading: s, text: t, allTabLabel: s, visitLabel: s, visitLiveLabel: s, viewLabel: s,
     privateLabel: s, privateNote: s, highlightsLabel: s, builtWithLabel: s, previousLabel: s, nextLabel: s,
+    // Default keeps rows saved before case studies existed valid.
+    caseStudyLabel: s.default("Read the case study"),
   }),
   services: z.object({ heading: s, text: t, ctaLabel: s, usedOnLabel: s }),
   faq: z.object({ heading: s, showLabel: s, hideLabel: s }),
