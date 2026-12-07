@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_home_heros",
+  "info": {
+    "displayName": "Hero",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "greeting": {
+      "type": "string"
+    },
+    "headingLine1": {
+      "type": "string"
+    },
+    "headingLine2": {
+      "type": "string"
+    },
+    "headingLine3": {
+      "type": "string"
+    },
+    "hireLabel": {
+      "type": "string"
+    },
+    "cvLabel": {
+      "type": "string"
+    }
+  }
+}

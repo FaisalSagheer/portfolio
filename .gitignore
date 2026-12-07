@@ -3,3 +3,9 @@ node_modules
 .claude
 .agents
 
+# local env (Strapi URL, tokens, secrets)
+.env
+.env*.local
+
+# TypeScript incremental cache
+*.tsbuildinfo

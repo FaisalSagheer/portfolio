@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_shared_nav_links",
+  "info": {
+    "displayName": "Nav link",
+    "icon": "link"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "section": {
+      "type": "enumeration",
+      "enum": [
+        "top",
+        "journey",
+        "work",
+        "services",
+        "contact"
+      ],
+      "required": true
+    }
+  }
+}

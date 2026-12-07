@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_home_intros",
+  "info": {
+    "displayName": "Intro",
+    "icon": "user"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "text"
+    },
+    "cards": {
+      "type": "component",
+      "component": "shared.info-card",
+      "repeatable": true
+    }
+  }
+}

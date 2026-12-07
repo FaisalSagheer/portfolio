@@ -1,0 +1,50 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_pages",
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "Home Page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "hero": {
+      "type": "component",
+      "component": "home.hero",
+      "repeatable": false
+    },
+    "intro": {
+      "type": "component",
+      "component": "home.intro",
+      "repeatable": false
+    },
+    "journey": {
+      "type": "component",
+      "component": "home.journey",
+      "repeatable": false
+    },
+    "work": {
+      "type": "component",
+      "component": "home.work",
+      "repeatable": false
+    },
+    "services": {
+      "type": "component",
+      "component": "home.services",
+      "repeatable": false
+    },
+    "faq": {
+      "type": "component",
+      "component": "home.faq",
+      "repeatable": false
+    },
+    "contact": {
+      "type": "component",
+      "component": "home.contact",
+      "repeatable": false
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "collectionName": "components_home_contacts",
+  "info": {
+    "displayName": "Contact",
+    "icon": "envelop"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text"
+    },
+    "stats": {
+      "type": "component",
+      "component": "shared.stat",
+      "repeatable": true
+    },
+    "emailLabel": {
+      "type": "string"
+    },
+    "githubLabel": {
+      "type": "string"
+    },
+    "linkedinLabel": {
+      "type": "string"
+    },
+    "formNamePlaceholder": {
+      "type": "string"
+    },
+    "formEmailPlaceholder": {
+      "type": "string"
+    },
+    "formMessagePlaceholder": {
+      "type": "string"
+    },
+    "formSubmitLabel": {
+      "type": "string"
+    },
+    "formSentMessage": {
+      "type": "string"
+    },
+    "formErrorMessage": {
+      "type": "string"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
 import Dock from "./reactbits/Dock";
-import { sections } from "./nav-data";
+import { useContent } from "./ContentProvider";
 import { useActiveSection } from "./useActiveSection";
 
 const I = ({ children }: { children: ReactNode }) => (
@@ -9,22 +9,23 @@ const I = ({ children }: { children: ReactNode }) => (
 );
 const icons: Record<string, ReactNode> = {
   top: <I><path d="M4 11l8-7 8 7" /><path d="M6 10v9h12v-9" /></I>,
-  experience: <I><rect x="3" y="7" width="18" height="12" rx="2" /><path d="M9 7V5h6v2" /></I>,
-  projects: <I><rect x="3" y="4" width="8" height="7" rx="1.5" /><rect x="13" y="4" width="8" height="7" rx="1.5" /><rect x="3" y="13" width="8" height="7" rx="1.5" /><rect x="13" y="13" width="8" height="7" rx="1.5" /></I>,
-  skills: <I><path d="M8 8l-4 4 4 4" /><path d="M16 8l4 4-4 4" /><path d="M13.5 5l-3 14" /></I>,
+  journey: <I><rect x="3" y="7" width="18" height="12" rx="2" /><path d="M9 7V5h6v2" /></I>,
+  work: <I><rect x="3" y="4" width="8" height="7" rx="1.5" /><rect x="13" y="4" width="8" height="7" rx="1.5" /><rect x="3" y="13" width="8" height="7" rx="1.5" /><rect x="13" y="13" width="8" height="7" rx="1.5" /></I>,
+  services: <I><path d="M8 8l-4 4 4 4" /><path d="M16 8l4 4-4 4" /><path d="M13.5 5l-3 14" /></I>,
   contact: <I><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></I>,
 };
 
 /** Phone navigation: the React Bits Dock pinned to the bottom edge. */
 export function MobileDock() {
+  const { settings } = useContent();
   const active = useActiveSection();
-  const items = sections.map((s) => ({
-    icon: icons[s.id],
+  const items = settings.nav.map((s) => ({
+    icon: icons[s.section],
     label: s.label,
-    active: active === s.id,
+    active: active === s.section,
     onClick: () => {
-      const el = document.getElementById(s.id);
-      if (s.id === "top") scrollTo({ top: 0, behavior: "smooth" });
+      const el = document.getElementById(s.section);
+      if (s.section === "top") scrollTo({ top: 0, behavior: "smooth" });
       else el?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     },
   }));

@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_home_works",
+  "info": {
+    "displayName": "Work",
+    "icon": "apps"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text"
+    },
+    "allTabLabel": {
+      "type": "string"
+    },
+    "visitLabel": {
+      "type": "string"
+    },
+    "visitLiveLabel": {
+      "type": "string"
+    },
+    "viewLabel": {
+      "type": "string"
+    },
+    "privateLabel": {
+      "type": "string"
+    },
+    "privateNote": {
+      "type": "string"
+    },
+    "highlightsLabel": {
+      "type": "string"
+    },
+    "builtWithLabel": {
+      "type": "string"
+    },
+    "previousLabel": {
+      "type": "string"
+    },
+    "nextLabel": {
+      "type": "string"
+    }
+  }
+}

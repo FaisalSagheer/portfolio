@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_home_servicess",
+  "info": {
+    "displayName": "Services",
+    "icon": "briefcase"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text"
+    },
+    "ctaLabel": {
+      "type": "string"
+    },
+    "usedOnLabel": {
+      "type": "string"
+    }
+  }
+}
