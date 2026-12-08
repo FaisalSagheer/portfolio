@@ -40,8 +40,8 @@ export function ContactForm() {
     <form ref={formRef} action={action} noValidate className="flex flex-col gap-3" aria-describedby="form-status">
       {/* Honeypot: hidden from people and from the tab order; bots fill it in. */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor="website">Website</label>
-        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+        <label htmlFor="hp_check">Leave this field empty</label>
+        <input id="hp_check" name="hp_check" type="text" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" defaultValue="" />
       </div>
 
       <div>

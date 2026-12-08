@@ -22,7 +22,7 @@ export async function submitMessage(_prev: ActionState, formData: FormData): Pro
   if (!parsed.success) return invalid(parsed.error, formData);
 
   // Honeypot filled in: act as if it worked so bots don't learn anything, but save nothing.
-  if (parsed.data.website) return { ok: true };
+  if (parsed.data.hp_check) return { ok: true };
 
   if (!hasDatabase) {
     return { ok: false, message: "Messages can't be sent right now. Please use the email address on this page.", values: submittedValues(formData) };
