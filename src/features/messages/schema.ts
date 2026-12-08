@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * Contact form. `hp_check` is a honeypot: hidden from people, filled in by bots. Its name avoids words
- * browsers autofill (website, url, company...), or a real visitor's autofill would silently drop their message.
+ * browsers autofill (website, url, company...). A filled honeypot is only logged, never used to drop a message.
  */
 export const contactSchema = z.object({
   name: z.string().trim().min(1, "Please add your name").max(120, "Keep your name under 120 characters"),

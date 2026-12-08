@@ -21,8 +21,9 @@ export async function submitMessage(_prev: ActionState, formData: FormData): Pro
   const parsed = contactSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return invalid(parsed.error, formData);
 
-  // Honeypot filled in: act as if it worked so bots don't learn anything, but save nothing.
-  if (parsed.data.hp_check) return { ok: true };
+  // Honeypot filled in. Some browsers' autofill fills hidden fields too, so dropping these would silently lose
+  // real messages. Save it anyway (the rate limits below still cap bots) and note it in the logs.
+  if (parsed.data.hp_check) console.warn("[messages] honeypot field was filled; saving the message anyway");
 
   if (!hasDatabase) {
     return { ok: false, message: "Messages can't be sent right now. Please use the email address on this page.", values: submittedValues(formData) };
@@ -41,6 +42,7 @@ export async function submitMessage(_prev: ActionState, formData: FormData): Pro
     }
     const { name, email, message } = parsed.data;
     await db.message.create({ data: { name, email, body: message, ipHash } });
+    console.info("[messages] saved a contact form message");
   } catch (err) {
     console.error("[messages] could not save message:", (err as Error).message);
     return { ok: false, message: "Something went wrong sending your message. Please try again, or use the email address on this page.", values: submittedValues(formData) };
