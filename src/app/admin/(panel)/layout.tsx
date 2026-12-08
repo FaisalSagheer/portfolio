@@ -15,7 +15,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   return (
     <TooltipProvider>
       <AdminShell user={user} unread={unread}>{children}</AdminShell>
-      <Toaster position="bottom-right" />
+      {/* Top right, below the 56px sticky header: form Save buttons sit bottom right, where a toast would cover them. */}
+      <Toaster position="top-right" offset={{ top: 72, right: 24 }} mobileOffset={{ top: 64 }} />
     </TooltipProvider>
   );
 }
