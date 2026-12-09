@@ -35,7 +35,9 @@ export function MobileDock() {
     },
   }));
   return (
-    <nav aria-label="Primary" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-24 md:hidden [&>*]:pointer-events-auto">
+    // `bg-accent!` colors the active dot. It needs `!` because the dock's own unlayered CSS
+    // (`background: var(--dock-dot)`, set inline per theme) would otherwise beat Tailwind's layered utilities.
+    <nav aria-label="Primary" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-24 md:hidden [&>*]:pointer-events-auto [&_.dock-dot]:bg-accent!">
       <Dock items={items} position="bottom" theme="dark" baseItemSize={46} magnification={58} panelHeight={62} showLabels={false} accentColor="#ffe14a" />
     </nav>
   );
