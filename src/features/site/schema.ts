@@ -35,9 +35,15 @@ export const homeSchema = z.object({
   }),
   services: z.object({ heading: s, text: t, ctaLabel: s, usedOnLabel: s }),
   faq: z.object({ heading: s, showLabel: s, hideLabel: s }),
+  // Default keeps rows saved before this section existed valid. Lists every project with its case study on.
+  caseStudies: z.object({ heading: s, text: t, readLabel: s }).default({
+    heading: "Case studies",
+    text: "A closer look at how some of these projects were built: the brief, my role and the decisions along the way.",
+    readLabel: "Read the case study",
+  }),
+  // (Saved rows may still hold an old `stats` list; Zod drops unknown keys, so it's ignored.)
   contact: z.object({
     heading: s, text: t,
-    stats: z.array(z.object({ value: z.coerce.number().int("Use a whole number").min(0), suffix: shortText(20), label: requiredText("Label", 80) })).max(6),
     emailLabel: s, githubLabel: s, linkedinLabel: s,
     formNamePlaceholder: s, formEmailPlaceholder: s, formMessagePlaceholder: s,
     formSubmitLabel: s, formSentMessage: s, formErrorMessage: s,

@@ -14,8 +14,8 @@ import { Journey } from "@/components/Journey";
 import { Faq } from "@/components/Faq";
 import { ContactForm } from "@/components/ContactForm";
 import { ServicesGrid } from "@/components/ServicesGrid";
+import { CaseStudies } from "@/components/CaseStudies";
 import BlurText from "@/components/reactbits/BlurText";
-import CountUp from "@/components/reactbits/CountUp";
 import Magnet from "@/components/reactbits/Magnet";
 
 const Star = ({ className }: { className: string }) => <div className={`absolute ${className}`}><SpinningStar className="size-full" /></div>;
@@ -126,18 +126,10 @@ export function HomePage() {
             </div>
           </section>
 
-          {/* stats + contact */}
+          <CaseStudies />
+
+          {/* contact */}
           <section id="contact" className="scroll-mt-24 pb-32 pt-20 md:pb-20">
-            {contact.stats.length > 0 && (
-              <dl className="mb-20 grid gap-10 text-center sm:grid-cols-3">
-                {contact.stats.map((st) => (
-                  <div key={st.label}>
-                    <dt className="display text-6xl sm:text-7xl"><CountUp to={st.value} suffix={st.suffix ?? ""} duration={1.6} /></dt>
-                    <dd className="mt-3 text-sm text-mute">{st.label}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
             <div className="grid items-start gap-12 md:grid-cols-2">
               <div>
                 <SplitHeading as="h2" className="display text-4xl sm:text-6xl">{contact.heading}</SplitHeading>

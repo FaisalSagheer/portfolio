@@ -91,26 +91,14 @@
       "showLabel": "Show",
       "hideLabel": "Hide"
     },
+    "caseStudies": {
+      "heading": "Case studies",
+      "text": "A closer look at how some of these projects were built: the brief, my role and the decisions along the way.",
+      "readLabel": "Read the case study"
+    },
     "contact": {
       "heading": "Your idea, my code. Let's connect.",
       "text": "Open to front-end and full-stack roles and freelance projects.",
-      "stats": [
-        {
-          "value": 5,
-          "suffix": "+",
-          "label": "Products built end to end"
-        },
-        {
-          "value": 2,
-          "suffix": "+ Years",
-          "label": "Shipping production UIs"
-        },
-        {
-          "value": 3,
-          "suffix": "",
-          "label": "Regional domains, one codebase"
-        }
-      ],
       "emailLabel": "Gmail",
       "githubLabel": "GitHub",
       "linkedinLabel": "LinkedIn",

@@ -28,7 +28,8 @@ const TABS: { key: string; label: string; path: string[]; hint: string }[] = [
   { key: "work", label: "Work", path: ["home", "work"], hint: "Section copy plus every label on the cards and project dialog." },
   { key: "services", label: "Services", path: ["home", "services"], hint: "Section copy and the button beside the cards." },
   { key: "faq", label: "FAQ", path: ["home", "faq"], hint: "Section heading and the Show/Hide labels." },
-  { key: "contact", label: "Contact", path: ["home", "contact"], hint: "Stats, contact copy, link labels and contact-form text." },
+  { key: "caseStudies", label: "Case studies", path: ["home", "caseStudies"], hint: "Heading, intro and link label for the case studies list. Turn a case study on in each project." },
+  { key: "contact", label: "Contact", path: ["home", "contact"], hint: "Contact copy, link labels and contact-form text." },
 ];
 
 const LONG = new Set(["summary", "text", "metaDescription", "privateNote", "formSentMessage", "formErrorMessage"]);
@@ -70,7 +71,7 @@ export function SiteForm({ initial }: { initial: Site }) {
     const err = errors[id]?.[0];
 
     if (Array.isArray(value)) {
-      const template = value[0] ?? (key === "nav" ? { label: "", section: "top" } : key === "stats" ? { value: 0, suffix: "", label: "" } : { label: "", value: "" });
+      const template = value[0] ?? (key === "nav" ? { label: "", section: "top" } : { label: "", value: "" });
       return (
         <FieldSet key={id}>
           <FieldLegend variant="label">{human(key)}</FieldLegend>

@@ -38,8 +38,9 @@ export type SiteContent = {
     };
     services: { heading: string; text: string; ctaLabel: string; usedOnLabel: string };
     faq: { heading: string; showLabel: string; hideLabel: string };
+    caseStudies: { heading: string; text: string; readLabel: string };
     contact: {
-      heading: string; text: string; stats: { value: number; suffix: string; label: string }[];
+      heading: string; text: string;
       emailLabel: string; githubLabel: string; linkedinLabel: string;
       formNamePlaceholder: string; formEmailPlaceholder: string; formMessagePlaceholder: string;
       formSubmitLabel: string; formSentMessage: string; formErrorMessage: string;
