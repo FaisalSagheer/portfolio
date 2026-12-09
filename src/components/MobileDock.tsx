@@ -22,7 +22,9 @@ export function MobileDock() {
   const { settings } = useContent();
   const active = useActiveSection();
   const items = settings.nav.map((s) => ({
-    icon: icons[s.section],
+    // Only the active section's icon is accent yellow. The wrapper has no box of its own (`contents`), it just
+    // sets the color the icon's currentColor strokes inherit, so it doesn't need to fight the dock's CSS.
+    icon: <span className={`contents ${active === s.section ? "text-accent" : ""}`}>{icons[s.section]}</span>,
     label: s.label,
     active: active === s.section,
     // Same scroll as the desktop nav links; falls back to the browser's own scroll if the engine isn't ready.
