@@ -1,6 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
 import Dock from "./reactbits/Dock";
+import { scrollToSection } from "@/lib/lenis";
 import { useContent } from "./ContentProvider";
 import { useActiveSection } from "./useActiveSection";
 
@@ -24,10 +25,11 @@ export function MobileDock() {
     icon: icons[s.section],
     label: s.label,
     active: active === s.section,
+    // Same scroll as the desktop nav links; falls back to the browser's own scroll if the engine isn't ready.
     onClick: () => {
-      const el = document.getElementById(s.section);
+      if (scrollToSection(s.section)) return;
       if (s.section === "top") scrollTo({ top: 0, behavior: "smooth" });
-      else el?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      else document.getElementById(s.section)?.scrollIntoView({ behavior: "smooth" });
     },
   }));
   return (

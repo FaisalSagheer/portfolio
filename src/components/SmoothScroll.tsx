@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { setLenis } from "@/lib/lenis";
+import { scrollToSection, setLenis } from "@/lib/lenis";
 
 /**
  * The page's single smooth-scroll engine (Lenis), driven by the GSAP ticker so ScrollTrigger stays in sync.
@@ -16,15 +16,8 @@ export function SmoothScroll() {
       const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
       const id = a?.getAttribute("href");
       if (!a || !id || id === "#") return;
-      const el = document.querySelector<HTMLElement>(id === "#top" ? "body" : id);
-      if (!el) return;
-      e.preventDefault();
-      // Land with the section's content just under the nav bar, skipping its empty top padding.
-      // Lenis also honors the element's scroll-margin-top, so add it back.
-      const cs = getComputedStyle(el);
-      const pad = parseFloat(cs.paddingTop) || 0;
-      const margin = parseFloat(cs.scrollMarginTop) || 0;
-      lenis.scrollTo(id === "#top" ? 0 : el, { offset: pad - 64 + margin, duration: 1.3 });
+      // Same landing spot for the desktop nav and the phone dock (see scrollToSection).
+      if (scrollToSection(id.slice(1), lenis)) e.preventDefault();
     };
 
     const refresh = () => ScrollTrigger.refresh();
