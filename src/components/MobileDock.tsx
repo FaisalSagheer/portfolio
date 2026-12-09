@@ -12,6 +12,7 @@ const icons: Record<string, ReactNode> = {
   journey: <I><rect x="3" y="7" width="18" height="12" rx="2" /><path d="M9 7V5h6v2" /></I>,
   work: <I><rect x="3" y="4" width="8" height="7" rx="1.5" /><rect x="13" y="4" width="8" height="7" rx="1.5" /><rect x="3" y="13" width="8" height="7" rx="1.5" /><rect x="13" y="13" width="8" height="7" rx="1.5" /></I>,
   services: <I><path d="M8 8l-4 4 4 4" /><path d="M16 8l4 4-4 4" /><path d="M13.5 5l-3 14" /></I>,
+  "case-studies": <I><path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" /><path d="M14 3v4h4" /><path d="M9 12h6" /><path d="M9 16h6" /></I>,
   contact: <I><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></I>,
 };
 
