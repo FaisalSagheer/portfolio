@@ -6,7 +6,7 @@ import { longText, requiredText, shortText, urlOrEmpty } from "@/features/admin/
 const s = shortText(200);
 const t = longText(2000);
 
-export const NAV_SECTIONS = ["top", "journey", "work", "services", "contact"] as const;
+export const NAV_SECTIONS = ["top", "journey", "work", "services", "case-studies", "contact"] as const;
 
 export const settingsSchema = z.object({
   name: requiredText("Name", 120),
