@@ -1,6 +1,6 @@
 /** Shape of everything the site renders. Filled from Strapi (see lib/cms.ts) or the bundled fallback JSON. */
 
-export type NavSection = "top" | "journey" | "work" | "services" | "contact";
+export type NavSection = "top" | "journey" | "work" | "services" | "case-studies" | "contact";
 
 export type Project = {
   slug: string;
