@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ItemsTable } from "@/features/admin/components/ItemsTable";
 import { PageHeader } from "@/features/admin/components/PageHeader";
 import { SavedToast } from "@/features/admin/components/SavedToast";
-import { deleteFaq } from "@/features/faqs/actions";
+import { deleteFaq, reorderFaqs } from "@/features/faqs/actions";
 import { listFaqs } from "@/features/faqs/queries";
 
 export default async function Page() {
@@ -25,7 +25,7 @@ export default async function Page() {
         description="Common questions, in order. The first one is open when the page loads."
         actions={<Button nativeButton={false} render={<Link href="/admin/faqs/new" />}><PlusIcon data-icon="inline-start" />New FAQ</Button>}
       />
-      <ItemsTable rows={rows} basePath="/admin/faqs" noun="FAQ" icon={MessageCircleQuestionIcon} />
+      <ItemsTable onReorder={reorderFaqs} rows={rows} basePath="/admin/faqs" noun="FAQ" icon={MessageCircleQuestionIcon} />
     </>
   );
 }

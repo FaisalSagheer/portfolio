@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ItemsTable } from "@/features/admin/components/ItemsTable";
 import { PageHeader } from "@/features/admin/components/PageHeader";
 import { SavedToast } from "@/features/admin/components/SavedToast";
-import { deleteExperience } from "@/features/experience/actions";
+import { deleteExperience, reorderExperience } from "@/features/experience/actions";
 import { listExperience } from "@/features/experience/queries";
 
 export default async function Page() {
@@ -25,7 +25,7 @@ export default async function Page() {
         description="The Journey section. Rows open to show dates, bullet points and tags."
         actions={<Button nativeButton={false} render={<Link href="/admin/experience/new" />}><PlusIcon data-icon="inline-start" />New role</Button>}
       />
-      <ItemsTable rows={rows} basePath="/admin/experience" noun="role" icon={BriefcaseBusinessIcon} />
+      <ItemsTable onReorder={reorderExperience} rows={rows} basePath="/admin/experience" noun="role" icon={BriefcaseBusinessIcon} />
     </>
   );
 }

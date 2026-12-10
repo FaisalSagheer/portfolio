@@ -16,6 +16,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { ServicesGrid } from "@/components/ServicesGrid";
 import { CaseStudies } from "@/components/CaseStudies";
 import BlurText from "@/components/reactbits/BlurText";
+import FloatingLines from "@/components/reactbits/FloatingLines";
 import Magnet from "@/components/reactbits/Magnet";
 
 const Star = ({ className }: { className: string }) => <div className={`absolute ${className}`}><SpinningStar className="size-full" /></div>;
@@ -47,6 +48,19 @@ export function HomePage() {
         <main id="top" className="mx-auto max-w-7xl px-5 md:px-6">
           {/* hero */}
           <section ref={heroRef} className="relative flex min-h-[100vh] flex-col items-center justify-center pb-16 pt-28 text-center">
+            {/* Background lines: full window width, fading out toward the bottom so the hero blends into the page.
+                It follows the pointer through window events, so pointer-events-none doesn't stop that. */}
+            <div aria-hidden className="pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 [mask-image:linear-gradient(to_bottom,black_65%,transparent)]">
+              <FloatingLines
+                linesGradient={["#ffb800", "#ffe14a", "#fff3a0"]}
+                lineCount={[5, 6, 5]}
+                lineDistance={7}
+                glow={0.8}
+                opacity={0.45}
+                dpr={1.25}
+              />
+            </div>
+
             {/* Phones: both stars sit in the empty band above the greeting; md and up keep the desktop placement. */}
             <div data-star className="contents"><Star className="left-[6%] top-[15%] size-9 md:left-[8%] md:top-auto md:bottom-[16%] md:size-12" /></div>
             <div data-star className="contents"><Star className="right-[6%] top-[9%] size-12 md:right-[10%] md:top-[14%] md:size-16" /></div>

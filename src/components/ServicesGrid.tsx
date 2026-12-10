@@ -8,15 +8,14 @@ import { Modal } from "./Modal";
 const ease = "transition-all duration-300 ease-out";
 
 /**
- * Services cards. The yellow highlight follows the hovered/focused card (resting on card 3).
+ * Services cards. A card turns yellow and animates only while hovered (or focused with the keyboard).
  * Clicking a card opens a dialog listing the projects where that service was used.
  */
 export function ServicesGrid() {
   const { services, projects, home } = useContent();
   const L = home.services;
   const W = home.work;
-  const DEFAULT_HOT = Math.min(2, Math.max(0, services.length - 1));
-  const [hot, setHot] = useState(DEFAULT_HOT);
+  const [hot, setHot] = useState<number | null>(null);
   const [open, setOpen] = useState<number | null>(null);
   const close = () => setOpen(null);
 
@@ -25,13 +24,15 @@ export function ServicesGrid() {
 
   return (
     <>
-      <div className="grid gap-5 sm:grid-cols-2" onMouseLeave={() => setHot(DEFAULT_HOT)}>
+      <div className="grid gap-5 sm:grid-cols-2" onPointerLeave={() => setHot(null)}>
         {services.map((s, i) => {
           const hi = hot === i;
           return (
             <Reveal key={s.title} delay={(i % 2) * 0.07}>
               <article
-                onMouseEnter={() => setHot(i)}
+                // Mouse only: on a touch screen a tap would leave the card stuck highlighted.
+                onPointerEnter={(e) => { if (e.pointerType === "mouse") setHot(i); }}
+                onPointerLeave={() => setHot(null)}
                 className={`relative flex h-full flex-col overflow-hidden rounded-2xl p-6 ${ease} ${i < 2 ? "min-h-[250px]" : "min-h-[290px]"} ${hi ? "bg-accent text-black" : "bg-card2 text-white"}`}
               >
                 <span aria-hidden className={`pointer-events-none absolute inset-0 ${ease} ${hi ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}>
@@ -47,8 +48,10 @@ export function ServicesGrid() {
                   type="button"
                   aria-haspopup="dialog"
                   aria-label={`${s.title}: see projects`}
-                  onFocus={() => setHot(i)}
-                  onClick={() => { setHot(i); setOpen(i); }}
+                  // Keyboard focus only, so closing the dialog after a click doesn't leave the card highlighted.
+                  onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setHot(i); }}
+                  onBlur={() => setHot(null)}
+                  onClick={() => setOpen(i)}
                   className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                 />
               </article>

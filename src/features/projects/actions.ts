@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 import { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/features/auth/guard";
@@ -24,6 +25,14 @@ export async function saveProject(id: string | null, _prev: ActionState, formDat
   revalidateContent();
   if (!id) redirect("/admin/projects?saved=1");
   return { ok: true, message: "Project saved." };
+}
+
+/** Save a new order after dragging rows in the admin list: position in `ids` becomes the project's `order`. */
+export async function reorderProjects(ids: string[]) {
+  await requireAdmin();
+  const parsed = z.array(z.string().min(1)).max(200).parse(ids);
+  await db.$transaction(parsed.map((id, order) => db.project.update({ where: { id }, data: { order } })));
+  revalidateContent();
 }
 
 export async function deleteProject(id: string) {

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ItemsTable } from "@/features/admin/components/ItemsTable";
 import { PageHeader } from "@/features/admin/components/PageHeader";
 import { SavedToast } from "@/features/admin/components/SavedToast";
-import { deleteService } from "@/features/services/actions";
+import { deleteService, reorderServices } from "@/features/services/actions";
 import { listServices } from "@/features/services/queries";
 
 export default async function Page() {
@@ -25,7 +25,7 @@ export default async function Page() {
         description="The Services cards. Each one opens a dialog listing the projects it was used on."
         actions={<Button nativeButton={false} render={<Link href="/admin/services/new" />}><PlusIcon data-icon="inline-start" />New service</Button>}
       />
-      <ItemsTable rows={rows} basePath="/admin/services" noun="service" icon={PanelsTopLeftIcon} />
+      <ItemsTable onReorder={reorderServices} rows={rows} basePath="/admin/services" noun="service" icon={PanelsTopLeftIcon} />
     </>
   );
 }

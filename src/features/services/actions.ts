@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/features/auth/guard";
 import { invalid, type ActionState } from "@/features/admin/lib/action-state";
@@ -17,6 +18,14 @@ export async function saveService(id: string | null, _prev: ActionState, formDat
   revalidateContent();
   if (!id) redirect("/admin/services?saved=1");
   return { ok: true, message: "Service saved." };
+}
+
+/** Save a new order after dragging rows in the admin list: position in `ids` becomes `order`. */
+export async function reorderServices(ids: string[]) {
+  await requireAdmin();
+  const parsed = z.array(z.string().min(1)).max(200).parse(ids);
+  await db.$transaction(parsed.map((id, order) => db.service.update({ where: { id }, data: { order } })));
+  revalidateContent();
 }
 
 export async function deleteService(id: string) {

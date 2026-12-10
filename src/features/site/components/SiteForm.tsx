@@ -16,6 +16,7 @@ import { FormStatus, SubmitButton } from "@/features/admin/components/form-parts
 import { initialActionState } from "@/features/admin/lib/action-state";
 import { saveSite } from "../actions";
 import { NAV_SECTIONS } from "../schema";
+import { NavShredList } from "./NavShredList";
 
 type Site = { settings: SiteContent["settings"]; home: SiteContent["home"] };
 type Json = string | number | boolean | Json[] | { [k: string]: Json };
@@ -70,8 +71,21 @@ export function SiteForm({ initial }: { initial: Site }) {
     const id = path.join(".");
     const err = errors[id]?.[0];
 
+    // Only the nav list uses the shredder.
+    if (key === "nav" && Array.isArray(value)) {
+      return (
+        <NavShredList
+          key={id}
+          items={value as unknown as SiteContent["settings"]["nav"]}
+          error={err}
+          onChange={(next) => update(path, next as unknown as Json)}
+          renderFields={(i) => Object.entries(value[i] as Record<string, Json>).map(([k, v]) => renderValue([...path, i, k], v))}
+        />
+      );
+    }
+
     if (Array.isArray(value)) {
-      const template = value[0] ?? (key === "nav" ? { label: "", section: "top" } : { label: "", value: "" });
+      const template = value[0] ?? { label: "", value: "" };
       return (
         <FieldSet key={id}>
           <FieldLegend variant="label">{human(key)}</FieldLegend>

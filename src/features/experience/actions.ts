@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/features/auth/guard";
 import { invalid, type ActionState } from "@/features/admin/lib/action-state";
@@ -15,6 +16,14 @@ export async function saveExperience(id: string | null, _prev: ActionState, form
   revalidateContent();
   if (!id) redirect("/admin/experience?saved=1");
   return { ok: true, message: "Role saved." };
+}
+
+/** Save a new order after dragging rows in the admin list: position in `ids` becomes `order`. */
+export async function reorderExperience(ids: string[]) {
+  await requireAdmin();
+  const parsed = z.array(z.string().min(1)).max(200).parse(ids);
+  await db.$transaction(parsed.map((id, order) => db.experience.update({ where: { id }, data: { order } })));
+  revalidateContent();
 }
 
 export async function deleteExperience(id: string) {

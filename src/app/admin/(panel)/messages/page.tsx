@@ -1,7 +1,7 @@
 import { InboxIcon } from "lucide-react";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { PageHeader } from "@/features/admin/components/PageHeader";
-import { MessageCard } from "@/features/messages/components/MessageCard";
+import { MessageShredList } from "@/features/messages/components/MessageShredList";
 import { listMessages } from "@/features/messages/queries";
 
 export default async function MessagesPage() {
@@ -23,9 +23,7 @@ export default async function MessagesPage() {
           </EmptyHeader>
         </Empty>
       ) : (
-        <div className="flex flex-col gap-4">
-          {messages.map((m) => <MessageCard key={m.id} m={m} />)}
-        </div>
+        <MessageShredList messages={messages} />
       )}
     </>
   );

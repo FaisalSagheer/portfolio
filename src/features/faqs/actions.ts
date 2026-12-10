@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/features/auth/guard";
 import { invalid, type ActionState } from "@/features/admin/lib/action-state";
@@ -15,6 +16,14 @@ export async function saveFaq(id: string | null, _prev: ActionState, formData: F
   revalidateContent();
   if (!id) redirect("/admin/faqs?saved=1");
   return { ok: true, message: "FAQ saved." };
+}
+
+/** Save a new order after dragging rows in the admin list: position in `ids` becomes `order`. */
+export async function reorderFaqs(ids: string[]) {
+  await requireAdmin();
+  const parsed = z.array(z.string().min(1)).max(200).parse(ids);
+  await db.$transaction(parsed.map((id, order) => db.faq.update({ where: { id }, data: { order } })));
+  revalidateContent();
 }
 
 export async function deleteFaq(id: string) {
