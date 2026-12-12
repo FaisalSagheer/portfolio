@@ -152,6 +152,7 @@ export function HomePage() {
                   {s.email && <li><span className="text-mute">{contact.emailLabel}: </span><a className="text-accent hover:underline" href={`mailto:${s.email}`}>{s.email}</a></li>}
                   {s.github && <li><span className="text-mute">{contact.githubLabel}: </span><a className="text-accent hover:underline" href={s.github} target="_blank" rel="noreferrer">{bare(s.github)}</a></li>}
                   {s.linkedin && <li><span className="text-mute">{contact.linkedinLabel}: </span><a className="text-accent hover:underline" href={s.linkedin} target="_blank" rel="noreferrer">{bare(s.linkedin)}</a></li>}
+                  {s.phone && <li><span className="text-mute">{contact.phoneLabel}: </span><a className="text-accent hover:underline" href={`tel:${s.phone.replace(/[^+0-9]/g, "")}`}>{s.phone}</a></li>}
                 </ul>
               </div>
               <Reveal><ContactForm /></Reveal>

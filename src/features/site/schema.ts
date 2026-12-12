@@ -12,6 +12,8 @@ export const settingsSchema = z.object({
   name: requiredText("Name", 120),
   title: s,
   location: s,
+  /** Shown in the contact list; empty hides it. Default keeps rows saved before this field existed valid. */
+  phone: shortText(40).default(""),
   email: z.union([z.literal(""), z.email("Enter a valid email")]),
   github: urlOrEmpty,
   linkedin: urlOrEmpty,
@@ -44,8 +46,9 @@ export const homeSchema = z.object({
   // (Saved rows may still hold an old `stats` list; Zod drops unknown keys, so it's ignored.)
   contact: z.object({
     heading: s, text: t,
-    emailLabel: s, githubLabel: s, linkedinLabel: s,
-    formNamePlaceholder: s, formEmailPlaceholder: s, formMessagePlaceholder: s,
+    emailLabel: s, githubLabel: s, linkedinLabel: s, phoneLabel: s.default("Phone"),
+    formNamePlaceholder: s, formEmailPlaceholder: s, formPhonePlaceholder: s.default("Phone number"),
+    formCountryLabel: s.default("Country"), formPhoneLockedPlaceholder: s.default("Select country first"), formMessagePlaceholder: s,
     formSubmitLabel: s, formSentMessage: s, formErrorMessage: s,
   }),
 });

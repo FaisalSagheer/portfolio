@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE `Message` ADD COLUMN `phone` VARCHAR(40) NOT NULL DEFAULT '';

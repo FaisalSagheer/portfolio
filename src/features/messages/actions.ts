@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
+import { parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js/max";
 import { db, hasDatabase } from "@/lib/db";
 import { requireAdmin } from "@/features/auth/guard";
 import { invalid, submittedValues, type ActionState } from "@/features/admin/lib/action-state";
@@ -40,8 +41,10 @@ export async function submitMessage(_prev: ActionState, formData: FormData): Pro
     if (recent >= PER_SENDER.max || today >= GLOBAL_PER_DAY) {
       return { ok: false, message: "You've sent a few messages already. Please wait a few minutes and try again.", values: submittedValues(formData) };
     }
-    const { name, email, message } = parsed.data;
-    await db.message.create({ data: { name, email, body: message, ipHash } });
+    const { name, email, message, country } = parsed.data;
+    // Stored in one shape, with the dialling code: "+92 307 1234567".
+    const phone = parsePhoneNumberFromString(parsed.data.phone, country as CountryCode)!.formatInternational();
+    await db.message.create({ data: { name, email, phone, body: message, ipHash } });
     console.info("[messages] saved a contact form message");
   } catch (err) {
     console.error("[messages] could not save message:", (err as Error).message);

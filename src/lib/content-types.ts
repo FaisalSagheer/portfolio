@@ -23,7 +23,7 @@ export type Project = {
 
 export type SiteContent = {
   settings: {
-    name: string; title: string; location: string; email: string; github: string; linkedin: string;
+    name: string; title: string; location: string; phone: string; email: string; github: string; linkedin: string;
     cvUrl: string; faviconUrl: string; metaTitle: string; metaDescription: string;
     nav: { label: string; section: NavSection }[];
   };
@@ -41,8 +41,8 @@ export type SiteContent = {
     caseStudies: { heading: string; text: string; readLabel: string };
     contact: {
       heading: string; text: string;
-      emailLabel: string; githubLabel: string; linkedinLabel: string;
-      formNamePlaceholder: string; formEmailPlaceholder: string; formMessagePlaceholder: string;
+      emailLabel: string; githubLabel: string; linkedinLabel: string; phoneLabel: string;
+      formNamePlaceholder: string; formEmailPlaceholder: string; formPhonePlaceholder: string; formCountryLabel: string; formPhoneLockedPlaceholder: string; formMessagePlaceholder: string;
       formSubmitLabel: string; formSentMessage: string; formErrorMessage: string;
     };
   };

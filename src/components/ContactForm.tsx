@@ -1,8 +1,9 @@
 "use client";
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { toast } from "sonner";
 import { useContent } from "./ContentProvider";
+import { PhoneField } from "./PhoneField";
 import { submitMessage } from "@/features/messages/actions";
 import { initialActionState } from "@/features/admin/lib/action-state";
 
@@ -24,14 +25,21 @@ export function ContactForm() {
   const err = (k: string) => state.errors?.[k]?.[0];
   const v = state.values;
   const formRef = useRef<HTMLFormElement>(null);
+  const countryRef = useRef<HTMLSelectElement>(null);
+  const [country, setCountry] = useState("");
+  const countryNow = useRef(country);
+  countryNow.current = country;
 
   // Each submit returns a new state object, so this fires once per send. Sonner's toasts are announced to screen readers.
   useEffect(() => {
     if (state.ok) {
       toast.success(L.formSentMessage);
       formRef.current?.reset();
-    } else if (state.message && !state.errors) {
-      toast.error(state.message);
+      setCountry("");
+    } else {
+      // React resets the form after the action; put the chosen country back so it matches the number box.
+      if (countryRef.current) countryRef.current.value = countryNow.current;
+      if (state.message && !state.errors) toast.error(state.message);
     }
   }, [state, L.formSentMessage]);
 
@@ -54,6 +62,9 @@ export function ContactForm() {
           defaultValue={v?.email} aria-invalid={Boolean(err("email"))} aria-describedby={err("email") ? "err-email" : undefined} className={field} />
         {err("email") && <p id="err-email" className="mt-1.5 text-xs text-red-400">{err("email")}</p>}
       </div>
+      <PhoneField country={country} onCountry={setCountry} selectRef={countryRef} defaultNumber={v?.phone} className={field}
+        countryError={err("country")} numberError={err("phone")}
+        labels={{ country: L.formCountryLabel, number: L.formPhonePlaceholder, locked: L.formPhoneLockedPlaceholder }} />
       <div>
         <textarea name="message" rows={4} aria-label={L.formMessagePlaceholder} placeholder={L.formMessagePlaceholder}
           defaultValue={v?.message} aria-invalid={Boolean(err("message"))} aria-describedby={err("message") ? "err-message" : undefined} className={field} />

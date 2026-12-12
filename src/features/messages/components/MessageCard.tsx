@@ -8,7 +8,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { noDrag } from "@/features/admin/components/ShredList";
 import { setMessageRead } from "../actions";
 
-export type Message = { id: string; name: string; email: string; body: string; read: boolean; createdAt: Date };
+export type Message = { id: string; name: string; email: string; phone: string; body: string; read: boolean; createdAt: Date };
 
 const fmt = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" });
 
@@ -24,7 +24,9 @@ export function MessageCard({ m, onRemove }: { m: Message; onRemove: () => void 
           {!m.read && <Badge>New</Badge>}
         </CardTitle>
         <CardDescription>
-          <a {...noDrag} href={`mailto:${m.email}`} className="underline-offset-4 hover:underline">{m.email}</a> · {fmt.format(m.createdAt)}
+          <a {...noDrag} href={`mailto:${m.email}`} className="underline-offset-4 hover:underline">{m.email}</a>
+          {m.phone && <> · <a {...noDrag} href={`tel:${m.phone.replace(/[^+0-9]/g, "")}`} className="underline-offset-4 hover:underline">{m.phone}</a></>}
+          {" · "}{fmt.format(m.createdAt)}
         </CardDescription>
         <CardAction {...noDrag}>
           <Button variant="ghost" size="icon-sm" aria-label={`Delete message from ${m.name}`} onClick={onRemove}><Trash2Icon /></Button>
