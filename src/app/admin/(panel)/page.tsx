@@ -12,18 +12,14 @@ const SECTIONS = [
   { href: "/admin/faqs", label: "FAQs", hint: "Common questions", key: "faq" },
 ] as const;
 
-const fmt = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" });
-
 export default async function OverviewPage() {
-  const [unread, counts, drafts, site, latest] = await Promise.all([
+  const [unread, counts, drafts] = await Promise.all([
     db.message.count({ where: { read: false } }),
     Promise.all([db.project.count(), db.service.count(), db.experience.count(), db.faq.count()]),
     Promise.all([
       db.project.count({ where: { published: false } }), db.service.count({ where: { published: false } }),
       db.experience.count({ where: { published: false } }), db.faq.count({ where: { published: false } }),
     ]),
-    db.siteContent.findUnique({ where: { id: 1 }, select: { updatedAt: true } }),
-    db.project.findFirst({ orderBy: { updatedAt: "desc" }, select: { name: true, updatedAt: true } }),
   ]);
 
   return (
@@ -63,18 +59,6 @@ export default async function OverviewPage() {
           </li>
         ))}
       </ol>
-
-      <Separator />
-      <dl className="grid gap-6 text-sm sm:grid-cols-2">
-        <div className="flex flex-col gap-1">
-          <dt className="text-muted-foreground">Site settings & copy last saved</dt>
-          <dd>{site ? fmt.format(site.updatedAt) : "Not saved yet"} · <Link className="text-primary underline-offset-4 hover:underline" href="/admin/site">Edit</Link></dd>
-        </div>
-        <div className="flex flex-col gap-1">
-          <dt className="text-muted-foreground">Most recently edited project</dt>
-          <dd>{latest ? `${latest.name} · ${fmt.format(latest.updatedAt)}` : "None yet"}</dd>
-        </div>
-      </dl>
     </>
   );
 }
