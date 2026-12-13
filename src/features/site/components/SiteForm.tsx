@@ -16,7 +16,7 @@ import { FormStatus, SubmitButton } from "@/features/admin/components/form-parts
 import { initialActionState } from "@/features/admin/lib/action-state";
 import { saveSite } from "../actions";
 import { NAV_SECTIONS } from "../schema";
-import { NavShredList } from "./NavShredList";
+import { NavList } from "./NavList";
 
 type Site = { settings: SiteContent["settings"]; home: SiteContent["home"] };
 type Json = string | number | boolean | Json[] | { [k: string]: Json };
@@ -71,10 +71,10 @@ export function SiteForm({ initial }: { initial: Site }) {
     const id = path.join(".");
     const err = errors[id]?.[0];
 
-    // Only the nav list uses the shredder.
+    // The nav list can be reordered, and saves that right away.
     if (key === "nav" && Array.isArray(value)) {
       return (
-        <NavShredList
+        <NavList
           key={id}
           items={value as unknown as SiteContent["settings"]["nav"]}
           error={err}

@@ -21,9 +21,6 @@ export const noDrag = {
   onKeyDown: (e: SyntheticEvent) => e.stopPropagation(),
 };
 
-/** Throw this from onDelete or onReorder to show your own message in the error toast. */
-export class ShredError extends Error {}
-
 type Props<T extends { id: string }> = {
   items: T[];
   /** `remove` is for the row's trash button: same result as shredding it, without the animation. */
@@ -84,9 +81,9 @@ export function ShredList<T extends { id: string }>({
         await onDeleteRef.current(item);
         setAsking(null);
         toast.success(deletedMessage(item));
-      } catch (err) {
+      } catch {
         restore();
-        toast.error(err instanceof ShredError ? err.message : `Couldn't delete “${nameOf(item)}”. Please try again.`);
+        toast.error(`Couldn't delete “${nameOf(item)}”. Please try again.`);
       }
     });
   };
@@ -101,9 +98,9 @@ export function ShredList<T extends { id: string }>({
       try {
         await onReorder(next.map((i) => i.id));
         toast.success(reorderedMessage);
-      } catch (err) {
+      } catch {
         setRound((n) => n + 1);
-        toast.error(err instanceof ShredError ? err.message : "Couldn't save the new order. Please try again.");
+        toast.error("Couldn't save the new order. Please try again.");
       }
     });
   };
