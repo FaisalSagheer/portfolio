@@ -104,6 +104,16 @@ model Message {
   @@index([ipHash, createdAt])
 }
 
+/// One row per wrong (or in-progress) sign-in, used to lock out guessing. Cleared after a correct password.
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  /// SHA-256 of an address or an email plus AUTH_SECRET.
+  key       String   @db.Char(64)
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+}
+
 model Faq {
   id        String   @id @default(cuid())
   question  String   @db.VarChar(500)

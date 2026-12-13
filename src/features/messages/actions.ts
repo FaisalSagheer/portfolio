@@ -1,8 +1,8 @@
 "use server";
-import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js/max";
+import { clientAddress, fingerprint } from "@/lib/client-hash";
 import { db, hasDatabase } from "@/lib/db";
 import { requireAdmin } from "@/features/auth/guard";
 import { invalid, submittedValues, type ActionState } from "@/features/admin/lib/action-state";
@@ -10,12 +10,6 @@ import { contactSchema } from "./schema";
 
 const PER_SENDER = { max: 3, minutes: 10 };
 const GLOBAL_PER_DAY = 200;
-
-async function senderHash() {
-  const h = await headers();
-  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
-  return createHash("sha256").update(`${ip}:${process.env.AUTH_SECRET ?? ""}`).digest("hex");
-}
 
 /** Public: the contact form. Saves the message for /admin/messages. */
 export async function submitMessage(_prev: ActionState, formData: FormData): Promise<ActionState> {
@@ -31,20 +25,25 @@ export async function submitMessage(_prev: ActionState, formData: FormData): Pro
   }
 
   try {
-    const ipHash = await senderHash();
+    // Same fingerprint as before: the address plus AUTH_SECRET.
+    const ipHash = fingerprint(clientAddress(await headers()));
     const since = new Date(Date.now() - PER_SENDER.minutes * 60_000);
     const dayAgo = new Date(Date.now() - 86_400_000);
+    const { name, email, message, country } = parsed.data;
+    // Stored in one shape, with the dialling code: "+92 307 1234567".
+    const phone = parsePhoneNumberFromString(parsed.data.phone, country as CountryCode)!.formatInternational();
+
+    // Save first, then count including this one. Counting first let messages sent at the same instant
+    // all see "0 so far" and get through together.
+    const row = await db.message.create({ data: { name, email, phone, body: message, ipHash } });
     const [recent, today] = await Promise.all([
       db.message.count({ where: { ipHash, createdAt: { gte: since } } }),
       db.message.count({ where: { createdAt: { gte: dayAgo } } }),
     ]);
-    if (recent >= PER_SENDER.max || today >= GLOBAL_PER_DAY) {
+    if (recent > PER_SENDER.max || today > GLOBAL_PER_DAY) {
+      await db.message.delete({ where: { id: row.id } });
       return { ok: false, message: "You've sent a few messages already. Please wait a few minutes and try again.", values: submittedValues(formData) };
     }
-    const { name, email, message, country } = parsed.data;
-    // Stored in one shape, with the dialling code: "+92 307 1234567".
-    const phone = parsePhoneNumberFromString(parsed.data.phone, country as CountryCode)!.formatInternational();
-    await db.message.create({ data: { name, email, phone, body: message, ipHash } });
     console.info("[messages] saved a contact form message");
   } catch (err) {
     console.error("[messages] could not save message:", (err as Error).message);
