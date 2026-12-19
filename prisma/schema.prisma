@@ -34,6 +34,9 @@ model Project {
   tag       String    @default("")
   category  String
   href      String    @default("")
+  /// Optional second button in the project dialog (e.g. GitHub). Empty link = no button.
+  extraHref  String   @default("")
+  extraLabel String   @default("")
   cover     String    @default("")
   stack     Json      /// string[]
   points    Json      /// string[]

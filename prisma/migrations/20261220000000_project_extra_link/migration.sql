@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE `Project` ADD COLUMN `extraHref` VARCHAR(191) NOT NULL DEFAULT '',
+    ADD COLUMN `extraLabel` VARCHAR(191) NOT NULL DEFAULT '';

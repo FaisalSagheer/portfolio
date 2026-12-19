@@ -17,6 +17,8 @@ export const projectSchema = z.object({
   tag: shortText(60),
   category: z.enum(PROJECT_CATEGORIES, { error: "Pick a category" }),
   href: urlOrEmpty,
+  extraHref: urlOrEmpty,
+  extraLabel: shortText(40),
   cover: urlOrEmpty,
   stack: lines("stack"),
   points: lines("highlight", 12),

@@ -33,7 +33,7 @@ export const getContent = cache(async (): Promise<SiteContent> => {
       settings: settings.success ? settings.data : fallback.settings,
       home: home.success ? home.data : fallback.home,
       projects: projects.map((p) => ({
-        slug: p.slug, name: p.name, tag: p.tag, category: p.category, href: p.href, cover: p.cover,
+        slug: p.slug, name: p.name, tag: p.tag, category: p.category, href: p.href, extraHref: p.extraHref, extraLabel: p.extraLabel, cover: p.cover,
         stack: asStringArray(p.stack), points: asStringArray(p.points),
         caseStudy: p.caseStudy, summary: p.summary ?? "", role: p.role, period: p.period,
         context: p.context ?? "", approach: p.approach ?? "", outcome: p.outcome ?? "",

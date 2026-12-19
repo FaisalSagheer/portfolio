@@ -177,6 +177,13 @@ export function Coverflow() {
                   ) : (
                     <p className="rounded-2xl border border-white/10 px-5 py-4 text-sm text-mute">{L.privateNote}</p>
                   )}
+                  {dp.extraHref && (
+                    <a href={dp.extraHref} target="_blank" rel="noreferrer"
+                      className="group mt-3 flex items-center justify-between rounded-full border border-white/15 py-3.5 pl-6 pr-3 text-sm font-semibold text-white transition hover:border-accent hover:text-accent">
+                      {dp.extraLabel || "View source code"}
+                      <span aria-hidden className="grid size-8 place-items-center rounded-full bg-white/10 transition-transform group-hover:rotate-45">↗</span>
+                    </a>
+                  )}
                   {dp.caseStudy && (
                     <Link href={`/work/${dp.slug}`}
                       className="group mt-3 flex items-center justify-between rounded-full border border-white/15 py-3.5 pl-6 pr-3 text-sm font-semibold text-white transition hover:border-accent hover:text-accent">

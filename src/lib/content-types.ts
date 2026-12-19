@@ -8,6 +8,9 @@ export type Project = {
   tag: string;
   category: string;
   href: string;
+  /** Optional second button in the project dialog (e.g. GitHub). Empty = hidden. */
+  extraHref?: string;
+  extraLabel?: string;
   cover: string;
   stack: string[];
   points: string[];

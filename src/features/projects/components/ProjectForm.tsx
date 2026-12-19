@@ -81,6 +81,12 @@ export function ProjectForm({ project }: { project?: ProjectRow | null }) {
               <FormField name="href" label="Live link" description="Leave empty for a private build." errors={e}>
                 {(inv) => <Input id="href" name="href" type="url" placeholder="https://" defaultValue={v?.href ?? project?.href} aria-invalid={inv} />}
               </FormField>
+              <FormField name="extraHref" label="Extra link (optional)" description="A second button in the project dialog, e.g. the GitHub repo. Leave empty to hide it." errors={e}>
+                {(inv) => <Input id="extraHref" name="extraHref" type="url" placeholder="https://github.com/…" defaultValue={v?.extraHref ?? project?.extraHref} aria-invalid={inv} />}
+              </FormField>
+              <FormField name="extraLabel" label="Extra link label" description="Button text. Empty uses “View source code”." errors={e}>
+                {(inv) => <Input id="extraLabel" name="extraLabel" maxLength={40} placeholder="View source code" defaultValue={v?.extraLabel ?? project?.extraLabel} aria-invalid={inv} />}
+              </FormField>
             </div>
           </FieldGroup>
         </CardContent>
