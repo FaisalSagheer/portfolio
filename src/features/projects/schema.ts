@@ -18,7 +18,7 @@ export const projectSchema = z.object({
   category: z.enum(PROJECT_CATEGORIES, { error: "Pick a category" }),
   href: urlOrEmpty,
   extraHref: urlOrEmpty,
-  extraLabel: shortText(40),
+  extraLabel: shortText(40).refine((v) => !/^https?:\/\//i.test(v), "That's a link. Put it in the Extra link field and keep this for the button text."),
   cover: urlOrEmpty,
   stack: lines("stack"),
   points: lines("highlight", 12),
