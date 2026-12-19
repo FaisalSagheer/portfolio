@@ -39,10 +39,7 @@ export function ContactForm() {
   const err = (k: string) => errors[k]?.[0];
   const v = state.values;
   const formRef = useRef<HTMLFormElement>(null);
-  const countryRef = useRef<HTMLSelectElement>(null);
   const [country, setCountry] = useState("");
-  const countryNow = useRef(country);
-  countryNow.current = country;
 
   /** Re-check these fields only, so typing in one doesn't raise errors on fields not reached yet. */
   const recheck = (names: string[]) => {
@@ -64,7 +61,14 @@ export function ContactForm() {
     const first = FIELDS.find((name) => found[name]);
     if (!first) return;
     e.preventDefault();
-    e.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+    const form = e.currentTarget;
+    (form.querySelector<HTMLElement>(`[data-field="${first}"]`) ?? form.querySelector<HTMLElement>(`[name="${first}"]`))?.focus();
+  };
+  // The country picker is not a native field, so the form's change event never sees it.
+  const pickCountry = (code: string) => {
+    setCountry(code);
+    // A new country changes what counts as a valid number.
+    requestAnimationFrame(() => recheck(["country", ...((formRef.current!.elements.namedItem("phone") as HTMLInputElement).value ? ["phone"] : [])]));
   };
   // Leaving a filled field checks it; once a field shows an error, it's re-checked as you type.
   const onBlur = (e: FormEvent) => {
@@ -73,9 +77,7 @@ export function ContactForm() {
   };
   const onChange = (e: FormEvent) => {
     const name = fieldName(e);
-    // A new country changes what counts as a valid number.
-    if (name === "country") requestAnimationFrame(() => recheck(["country", ...((formRef.current!.elements.namedItem("phone") as HTMLInputElement).value ? ["phone"] : [])]));
-    else if (errors[name]) recheck([name]);
+    if (errors[name]) recheck([name]);
   };
 
   // Each submit returns a new state object, so this fires once per send. Sonner's toasts are announced to screen readers.
@@ -85,11 +87,7 @@ export function ContactForm() {
       toast.success(L.formSentMessage);
       formRef.current?.reset();
       setCountry("");
-    } else {
-      // React resets the form after the action; put the chosen country back so it matches the number box.
-      if (countryRef.current) countryRef.current.value = countryNow.current;
-      if (state.message && !state.errors) toast.error(state.message);
-    }
+    } else if (state.message && !state.errors) toast.error(state.message);
   }, [state, L.formSentMessage]);
 
   const field = "w-full rounded-xl bg-card2 px-4 py-3.5 text-sm outline-none ring-1 ring-transparent transition focus:ring-accent placeholder:text-mute/70 aria-invalid:ring-red-400";
@@ -112,7 +110,7 @@ export function ContactForm() {
           defaultValue={v?.email} aria-invalid={Boolean(err("email"))} aria-describedby={err("email") ? "err-email" : undefined} className={field} />
         {err("email") && <p id="err-email" className="mt-1.5 text-xs text-red-400">{err("email")}</p>}
       </div>
-      <PhoneField country={country} onCountry={setCountry} selectRef={countryRef} defaultNumber={v?.phone} className={field}
+      <PhoneField country={country} onCountry={pickCountry} defaultNumber={v?.phone} className={field}
         countryError={err("country")} numberError={err("phone")}
         labels={{ country: L.formCountryLabel, number: L.formPhonePlaceholder, locked: L.formPhoneLockedPlaceholder }} />
       <div>
