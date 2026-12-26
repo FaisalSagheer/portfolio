@@ -135,6 +135,20 @@ export function SiteForm({ initial }: { initial: Site }) {
       );
     }
 
+    if (key === "cvUrl") {
+      return (
+        <Field key={id} data-invalid={err ? true : undefined}>
+          <FieldLabel htmlFor={id}>CV (PDF)</FieldLabel>
+          <Input id={id} value={String(value)} placeholder="/cv.pdf or https://…" aria-invalid={Boolean(err)} onChange={(e) => update(path, e.target.value)} />
+          <div className="flex flex-wrap items-center gap-2">
+            <ImageUploadButton file label="Upload CV" accept="application/pdf" onUploaded={(url) => update(path, url)} />
+            {value ? <Button type="button" variant="ghost" nativeButton={false} render={<a href={String(value)} target="_blank" rel="noreferrer" />}>View current CV ↗</Button> : null}
+          </div>
+          {err ? <FieldError>{err}</FieldError> : <FieldDescription>PDF up to 4 MB. The “Download CV” button on the home page uses this. Save to apply it.</FieldDescription>}
+        </Field>
+      );
+    }
+
     let control: React.ReactNode;
     if (key === "section") {
       control = (

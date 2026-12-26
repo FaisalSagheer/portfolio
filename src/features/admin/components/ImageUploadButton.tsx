@@ -1,14 +1,15 @@
 "use client";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
-import { ImageUpIcon } from "lucide-react";
+import { FileUpIcon, ImageUpIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 
-/** Uploads an image to /api/admin/upload and hands back its URL. */
+/** Uploads an image (or, with `file`, a PDF) to /api/admin/upload and hands back its URL. */
 export function ImageUploadButton({
-  onUploaded, accept = "image/png,image/jpeg,image/webp,image/avif", label = "Upload image",
-}: { onUploaded: (url: string) => void; accept?: string; label?: string }) {
+  onUploaded, accept = "image/png,image/jpeg,image/webp,image/avif", label = "Upload image", file = false,
+}: { onUploaded: (url: string) => void; accept?: string; label?: string; file?: boolean }) {
+  const Icon = file ? FileUpIcon : ImageUpIcon;
   const [busy, setBusy] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
 
@@ -34,7 +35,7 @@ export function ImageUploadButton({
     <>
       <input ref={ref} type="file" accept={accept} hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f); }} />
       <Button type="button" variant="outline" disabled={busy} onClick={() => ref.current?.click()} className="self-start">
-        {busy ? <Spinner data-icon="inline-start" /> : <ImageUpIcon data-icon="inline-start" />}
+        {busy ? <Spinner data-icon="inline-start" /> : <Icon data-icon="inline-start" />}
         {busy ? "Uploading…" : label}
       </Button>
     </>
