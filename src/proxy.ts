@@ -1,4 +1,4 @@
-import NextAuth from "next-auth";
+﻿import NextAuth from "next-auth";
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { authConfig } from "@/features/auth/auth.config";
 
@@ -9,12 +9,12 @@ const authMiddleware = NextAuth(authConfig).auth as unknown as (req: NextRequest
  * If the auth check itself throws, the visitor would get Vercel's MIDDLEWARE_INVOCATION_FAILED page,
  * so failures are caught and fail closed: the admin API answers 503, admin pages go to sign-in.
  */
-export default async function middleware(req: NextRequest, ev: NextFetchEvent) {
+export default async function proxy(req: NextRequest, ev: NextFetchEvent) {
   try {
     return await authMiddleware(req, ev);
   } catch (err) {
     const { pathname } = req.nextUrl;
-    console.error("[middleware] auth check failed:", pathname, (err as Error).message);
+    console.error("[proxy] auth check failed:", pathname, (err as Error).message);
     if (pathname.startsWith("/api/admin")) {
       return NextResponse.json({ error: "Sign-in check failed. Please try again." }, { status: 503 });
     }
