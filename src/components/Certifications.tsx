@@ -28,12 +28,10 @@ export function Certifications() {
     return (
       <Reveal className="pb-12">
         <div className="flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-card2 px-6 py-5">
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
-            <div>
-              <p className="text-[11px] uppercase tracking-wider text-accent">Certification</p>
-              <p className="mt-1.5 text-lg">{c.title}</p>
-            </div>
-            <p className="text-sm text-mute">{c.issuer} · {c.year}</p>
+          <div>
+            <p className="text-[11px] uppercase tracking-wider text-accent">Certification</p>
+            <p className="mt-1.5 text-lg">{c.title}</p>
+            <p className="mt-1 text-sm text-mute">{c.issuer} · {c.year}</p>
           </div>
           {c.fileUrl && <ViewLink href={c.fileUrl} />}
         </div>
