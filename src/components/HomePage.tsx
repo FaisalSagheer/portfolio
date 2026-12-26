@@ -12,6 +12,7 @@ import { SpinningStar } from "@/components/SpinningStar";
 import { Coverflow } from "@/components/Coverflow";
 import { Journey } from "@/components/Journey";
 import { Faq } from "@/components/Faq";
+import { Certifications } from "@/components/Certifications";
 import { ContactForm } from "@/components/ContactForm";
 import { ServicesGrid } from "@/components/ServicesGrid";
 import { CaseStudies } from "@/components/CaseStudies";
@@ -108,6 +109,8 @@ export function HomePage() {
               </ul>
             </Reveal>
           </section>
+
+          <Certifications />
 
           {/* journey */}
           <section id="journey" className="scroll-mt-24 py-20">

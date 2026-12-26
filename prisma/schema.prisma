@@ -128,3 +128,17 @@ model Faq {
 
   @@index([order])
 }
+
+model Certification {
+  id        String   @id @default(cuid())
+  title     String   @db.VarChar(191)
+  issuer    String   @db.VarChar(191)
+  year      String   @db.VarChar(20)
+  fileUrl   String   @default("") @db.VarChar(500)
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([order])
+}

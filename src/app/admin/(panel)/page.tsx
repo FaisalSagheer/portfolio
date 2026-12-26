@@ -10,15 +10,17 @@ const SECTIONS = [
   { href: "/admin/services", label: "Services", hint: "Service cards and their linked projects", key: "service" },
   { href: "/admin/experience", label: "Experience", hint: "Journey roles, dates and bullets", key: "experience" },
   { href: "/admin/faqs", label: "FAQs", hint: "Common questions", key: "faq" },
+  { href: "/admin/certifications", label: "Certifications", hint: "Certificates shown under the intro", key: "certification" },
 ] as const;
 
 export default async function OverviewPage() {
   const [unread, counts, drafts] = await Promise.all([
     db.message.count({ where: { read: false } }),
-    Promise.all([db.project.count(), db.service.count(), db.experience.count(), db.faq.count()]),
+    Promise.all([db.project.count(), db.service.count(), db.experience.count(), db.faq.count(), db.certification.count()]),
     Promise.all([
       db.project.count({ where: { published: false } }), db.service.count({ where: { published: false } }),
       db.experience.count({ where: { published: false } }), db.faq.count({ where: { published: false } }),
+      db.certification.count({ where: { published: false } }),
     ]),
   ]);
 

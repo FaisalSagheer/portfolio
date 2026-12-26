@@ -53,4 +53,5 @@ export type SiteContent = {
   services: { title: string; description: string; projects: string[] }[];
   experience: { role: string; company: string; period: string; year: string; note: string; current: boolean; points: string[]; tags: string[] }[];
   faqs: { question: string; answer: string }[];
+  certifications?: { title: string; issuer: string; year: string; fileUrl: string }[];
 };

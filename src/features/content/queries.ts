@@ -18,12 +18,13 @@ export const getContent = cache(async (): Promise<SiteContent> => {
   try {
     const where = { published: true };
     const orderBy = [{ order: "asc" as const }, { createdAt: "asc" as const }];
-    const [site, projects, services, experience, faqs] = await Promise.all([
+    const [site, projects, services, experience, faqs, certifications] = await Promise.all([
       db.siteContent.findUnique({ where: { id: 1 } }),
       db.project.findMany({ where, orderBy }),
       db.service.findMany({ where, orderBy, include: { projects: { select: { slug: true, published: true } } } }),
       db.experience.findMany({ where, orderBy }),
       db.faq.findMany({ where, orderBy }),
+      db.certification.findMany({ where, orderBy }),
     ]);
     if (!site) return fallback; // not seeded yet
 
@@ -47,6 +48,7 @@ export const getContent = cache(async (): Promise<SiteContent> => {
         points: asStringArray(e.points), tags: asStringArray(e.tags),
       })),
       faqs: faqs.map((f) => ({ question: f.question, answer: f.answer })),
+      certifications: certifications.map((c) => ({ title: c.title, issuer: c.issuer, year: c.year, fileUrl: c.fileUrl })),
     };
   } catch (err) {
     console.warn(`[content] database unavailable, using bundled content: ${(err as Error).message}`);

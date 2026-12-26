@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { ArrowUpRightIcon, BriefcaseBusinessIcon, FolderKanbanIcon, InboxIcon, LayoutDashboardIcon, LogOutIcon, MessageCircleQuestionIcon, PanelsTopLeftIcon, Settings2Icon } from "lucide-react";
+import { ArrowUpRightIcon, AwardIcon, BriefcaseBusinessIcon, FolderKanbanIcon, InboxIcon, LayoutDashboardIcon, LogOutIcon, MessageCircleQuestionIcon, PanelsTopLeftIcon, Settings2Icon } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader,
   SidebarInset, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail, SidebarTrigger,
@@ -20,6 +20,7 @@ const CONTENT: NavItem[] = [
   { href: "/admin/services", label: "Services", icon: PanelsTopLeftIcon },
   { href: "/admin/experience", label: "Experience", icon: BriefcaseBusinessIcon },
   { href: "/admin/faqs", label: "FAQs", icon: MessageCircleQuestionIcon },
+  { href: "/admin/certifications", label: "Certifications", icon: AwardIcon },
 ];
 const SITE: NavItem[] = [{ href: "/admin/site", label: "Site & copy", icon: Settings2Icon }];
 const INBOX: NavItem[] = [{ href: "/admin/messages", label: "Messages", icon: InboxIcon }];
